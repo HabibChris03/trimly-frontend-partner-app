@@ -1157,7 +1157,7 @@ export default function SignupScreen() {
               <InputField
                 label={t("auth.fullNamePlaceholder") || "Full Name"}
                 iconName="person-outline"
-                placeholder={primaryCategory === "salon" ? "e.g. John Doe" : "e.g. Sarah / Habib"}
+                placeholder={primaryCategory === "salon" ? "Enter Name" : "Entree le nom"}
                 value={fullName}
                 onChangeText={(val) => {
                   setFullName(val);
@@ -1194,7 +1194,7 @@ export default function SignupScreen() {
                       <Ionicons name="mail-outline" size={18} color={colors.secondaryText} style={{ marginRight: 8 }} />
                       <TextInput
                         style={[styles.verifyTextInput, { color: colors.primaryText }]}
-                        placeholder="barber@example.com"
+                        placeholder="Input Email Address"
                         placeholderTextColor={colors.secondaryText}
                         value={barberEmailInput}
                         onChangeText={(val) => {
@@ -1654,7 +1654,7 @@ export default function SignupScreen() {
               <InputField
                 label={t("auth.emailPlaceholder") || "Email Address"}
                 iconName="mail-outline"
-                placeholder="partner@trimly237.com"
+                placeholder="Input Email Address"
                 value={email}
                 onChangeText={(val) => {
                   setEmail(val);
@@ -1669,7 +1669,7 @@ export default function SignupScreen() {
               <InputField
                 label={t("auth.phonePlaceholder") || "Phone Number"}
                 iconName="call-outline"
-                placeholder="673492314"
+                placeholder="Your Number"
                 value={phone}
                 onChangeText={(val) => {
                   const sanitized = val.replace(/[^0-9]/g, "").slice(0, 10);

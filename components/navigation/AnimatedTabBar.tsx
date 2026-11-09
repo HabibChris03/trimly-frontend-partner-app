@@ -1,5 +1,6 @@
 import React from "react";
-import { Animated, StyleSheet, TouchableOpacity, View } from "react-native";
+import { Animated, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { useSoloBarberEarnings } from "@/hooks/useSoloBarberEarnings";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
@@ -34,6 +35,7 @@ export default function AnimatedTabBar({
   const { t } = useLanguage();
   const { tabBarTranslateY, isTabBarVisible, showTabBar } =
     useTabBarVisibility();
+  const { isSoloBarber, shortEarnings, formattedEarnings } = useSoloBarberEarnings();
 
   // If explicitly marked stagnant or within sub-barber route set
   const isSubBarberRoutes = state.routes?.some(
@@ -171,7 +173,30 @@ export default function AnimatedTabBar({
             activeOpacity={0.75}
             style={styles.tabItem}
           >
-            <View style={styles.iconBox}>{icon}</View>
+            <View style={styles.iconBox}>
+              {icon}
+              {route.name === "earnings" && isSoloBarber && (
+                <View
+                  style={[
+                    styles.earningsBadge,
+                    {
+                      backgroundColor: isFocused ? colors.brand : colors.elevated,
+                      borderColor: isFocused ? colors.brand : colors.border,
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.earningsBadgeText,
+                      { color: isFocused ? colors.onBrand : colors.primaryText },
+                    ]}
+                    numberOfLines={1}
+                  >
+                    {shortEarnings}
+                  </Text>
+                </View>
+              )}
+            </View>
             <View
               style={[
                 styles.activeDot,
@@ -214,6 +239,28 @@ const styles = StyleSheet.create({
     height: 32,
     alignItems: "center",
     justifyContent: "center",
+  },
+  earningsBadge: {
+    position: "absolute",
+    top: -6,
+    right: -14,
+    paddingHorizontal: 4,
+    paddingVertical: 1,
+    borderRadius: 6,
+    borderWidth: 1,
+    minWidth: 24,
+    alignItems: "center",
+    justifyContent: "center",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.15,
+    shadowRadius: 2,
+    elevation: 2,
+  },
+  earningsBadgeText: {
+    fontSize: 8.5,
+    fontWeight: "800",
+    letterSpacing: -0.2,
   },
   activeDot: {
     width: 5,

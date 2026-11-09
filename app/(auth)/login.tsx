@@ -223,7 +223,7 @@ export default function LoginScreen() {
           <InputField
             label={t("auth.emailPlaceholder")}
             iconName="mail-outline"
-            placeholder="barber@example.com"
+            placeholder="Email Address"
             value={email}
             onChangeText={(val) => {
               setEmail(val);

@@ -23,6 +23,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useAuth } from "@/context/AuthContext";
+import { useSoloBarberEarnings } from "@/hooks/useSoloBarberEarnings";
 
 interface Appointment {
   id: string;
@@ -60,6 +61,7 @@ export default function BarberBookingsScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ bookingId?: string; pictureUrl?: string }>();
   const { user } = useAuth();
+  const { isSoloBarber, formattedEarnings: soloEarningsFormatted, refresh: refreshSoloEarnings } = useSoloBarberEarnings();
   const barberId = user?.id || 4;
   const { t, language } = useLanguage();
   const { showToast } = useToast();
@@ -222,9 +224,9 @@ export default function BarberBookingsScreen() {
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
-    await fetchSchedule();
+    await Promise.all([fetchSchedule(), refreshSoloEarnings()]);
     setRefreshing(false);
-  }, [fetchSchedule]);
+  }, [fetchSchedule, refreshSoloEarnings]);
 
   const barberFilterOptions = useMemo(() => {
     const names = new Set<string>();
@@ -607,6 +609,26 @@ export default function BarberBookingsScreen() {
           </View>
 
           <View style={styles.headerActions}>
+            {isSoloBarber && (
+              <TouchableOpacity
+                activeOpacity={0.85}
+                onPress={() => router.push("/(barbers)/earnings")}
+                accessibilityRole="button"
+                accessibilityLabel={`Solo Barber Earnings: ${soloEarningsFormatted}`}
+                style={[
+                  styles.headerEarningsButton,
+                  {
+                    backgroundColor: "rgba(199, 243, 107, 0.12)",
+                    borderColor: colors.brand,
+                  },
+                ]}
+              >
+                <Ionicons name="wallet-outline" size={15} color={colors.brand} />
+                <Text style={[styles.headerEarningsButtonText, { color: colors.brand }]}>
+                  {soloEarningsFormatted}
+                </Text>
+              </TouchableOpacity>
+            )}
             <TouchableOpacity
               activeOpacity={0.8}
               onPress={onRefresh}
@@ -2273,6 +2295,20 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
+  },
+  headerEarningsButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    height: 38,
+    paddingHorizontal: 12,
+    borderRadius: 19,
+    borderWidth: 1.2,
+  },
+  headerEarningsButtonText: {
+    fontSize: 12.5,
+    fontWeight: "800",
+    letterSpacing: -0.2,
   },
   iconActionBtn: {
     width: 40,
