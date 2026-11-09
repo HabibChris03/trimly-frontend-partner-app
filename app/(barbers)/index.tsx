@@ -11,7 +11,6 @@ import { useToast } from "@/context/ToastContext";
 import { useTheme } from "@/context/ThemeContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useThemeImages } from "@/hooks/useThemeImages";
-import { useSoloBarberEarnings } from "@/hooks/useSoloBarberEarnings";
 import { barberService } from "@/services/barberService";
 import { bookingService } from "@/services/bookingService";
 import { reviewService } from "@/services/reviewService";
@@ -109,7 +108,6 @@ export default function BarberDashboardScreen() {
   const barberImg4 = barberAvatar;
   const { showToast } = useToast();
   const { unreadCount } = useNotifications();
-  const { isSoloBarber, formattedEarnings: soloEarningsFormatted, refresh: refreshSoloEarnings } = useSoloBarberEarnings();
 
   const barberId = user?.id || 4;
   let salonDisplayName = "";
@@ -393,9 +391,9 @@ export default function BarberDashboardScreen() {
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
-    await Promise.all([fetchDashboardData(), refreshSoloEarnings()]);
+    await fetchDashboardData();
     setRefreshing(false);
-  }, [fetchDashboardData, refreshSoloEarnings]);
+  }, [fetchDashboardData]);
 
   // Modal State for Adding/Editing Service
   const [serviceModalVisible, setServiceModalVisible] = useState(false);
@@ -621,26 +619,6 @@ export default function BarberDashboardScreen() {
         </TouchableOpacity>
 
         <View style={styles.headerRight}>
-          {isSoloBarber && (
-            <TouchableOpacity
-              activeOpacity={0.85}
-              onPress={() => router.push("/(barbers)/earnings")}
-              accessibilityRole="button"
-              accessibilityLabel={`Solo Barber Earnings: ${soloEarningsFormatted}`}
-              style={[
-                styles.headerEarningsButton,
-                {
-                  backgroundColor: "rgba(199, 243, 107, 0.12)",
-                  borderColor: colors.primary,
-                },
-              ]}
-            >
-              <Ionicons name="wallet-outline" size={15} color={colors.primary} />
-              <Text style={[styles.headerEarningsButtonText, { color: colors.primary }]}>
-                {soloEarningsFormatted}
-              </Text>
-            </TouchableOpacity>
-          )}
           <TouchableOpacity
             activeOpacity={0.8}
             onPress={() => setTutorialVisible(true)}
