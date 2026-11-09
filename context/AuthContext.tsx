@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { authService, LoginResponse, UserCreateInput, UserRead } from "@/services/authService";
-import { setAuthToken, getStoredAuthToken } from "@/services/api";
+import { setAuthToken, getStoredAuthToken, onSessionRevokedAnotherDevice } from "@/services/api";
 import { websocketService } from "@/services/websocketService";
 import { notificationService } from "@/services/notificationService";
 
@@ -95,6 +95,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     refreshUser();
+    const unsubscribe = onSessionRevokedAnotherDevice(() => {
+      logout();
+    });
+    return () => {
+      unsubscribe();
+    };
   }, []);
 
   const login = async (email: string, password: string) => {

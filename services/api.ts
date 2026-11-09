@@ -3,7 +3,7 @@
 export const API_BASE_URL = "https://api.trimly237.com";
 
 import * as SecureStore from "expo-secure-store";
-import { Platform } from "react-native";
+import { Platform, Alert } from "react-native";
 
 const TOKEN_KEY = "trimly_auth_token";
 
@@ -98,6 +98,48 @@ export const getActiveMode = () => activeMode;
 interface RequestOptions extends RequestInit {
   params?: Record<string, string | number | boolean | undefined>;
 }
+
+
+type SessionRevokedListener = (reason?: string) => void;
+const sessionRevokedListeners = new Set<SessionRevokedListener>();
+
+export const onSessionRevokedAnotherDevice = (listener: SessionRevokedListener) => {
+  sessionRevokedListeners.add(listener);
+  return () => {
+    sessionRevokedListeners.delete(listener);
+  };
+};
+
+let isShowingRevokedAlert = false;
+
+export const triggerSessionRevokedAnotherDevice = (customMessage?: string) => {
+  setAuthToken(null);
+  sessionRevokedListeners.forEach((fn) => {
+    try {
+      fn(customMessage);
+    } catch {}
+  });
+
+  if (!isShowingRevokedAlert) {
+    isShowingRevokedAlert = true;
+    const msg =
+      customMessage ||
+      "You have been logged out because your account is now active on another phone or device. Trimly accounts can only be used on one device at a time.";
+    Alert.alert(
+      "Account Active on Another Device",
+      msg,
+      [
+        {
+          text: "Log In Again",
+          onPress: () => {
+            isShowingRevokedAlert = false;
+          },
+        },
+      ],
+      { cancelable: false }
+    );
+  }
+};
 
 export class ApiError extends Error {
   status: number;
@@ -205,6 +247,19 @@ export async function apiRequest<T = any>(
           : null) ||
         responseData?.message ||
         `Request failed with status ${response.status}`;
+
+      if (
+        response.status === 401 &&
+        (response.headers.get("x-session-revoked") === "another_device" ||
+          String(rawError).includes("SESSION_TERMINATED_ON_ANOTHER_DEVICE") ||
+          String(rawError).includes("Session has been revoked"))
+      ) {
+        triggerSessionRevokedAnotherDevice(
+          typeof rawError === "string" && !rawError.includes("SESSION_TERMINATED")
+            ? rawError
+            : undefined
+        );
+      }
 
       const userMessage = sanitizeProductionError(response.status, rawError);
       throw new ApiError(userMessage, response.status, responseData);

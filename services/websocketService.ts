@@ -1,4 +1,4 @@
-import { API_BASE_URL, getAuthToken, getStoredAuthToken } from "./api";
+import { API_BASE_URL, getAuthToken, getStoredAuthToken, triggerSessionRevokedAnotherDevice } from "./api";
 
 export interface BarberSuspensionEvent {
   event: "barber_suspended" | "barber_reactivated";
@@ -54,6 +54,15 @@ class WebSocketService {
       this.socket.onmessage = (event) => {
         try {
           const data = JSON.parse(event.data);
+          if (
+            data.type === "SESSION_TERMINATED_ON_ANOTHER_DEVICE" ||
+            data.event === "session_terminated_another_device" ||
+            data.reason === "logged_in_on_another_device"
+          ) {
+            triggerSessionRevokedAnotherDevice(data.message);
+            this.disconnect();
+            return;
+          }
           if (data.event === "new_notification" && data.notification) {
             this.notifyListeners(data.notification);
             if (data.notification.type === "barber_suspended") {
