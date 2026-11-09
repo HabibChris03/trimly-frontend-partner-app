@@ -180,7 +180,7 @@ export default function BarberPortfolioScreen() {
       mediaTypes: ["images"],
       allowsEditing: true,
       aspect: [4, 5],
-      quality: 0.85,
+      quality: 0.55,
     });
     if (!result.canceled && result.assets?.[0]?.uri) {
       setPickedImageUri(result.assets[0].uri);
@@ -196,7 +196,7 @@ export default function BarberPortfolioScreen() {
     const result = await ImagePicker.launchCameraAsync({
       allowsEditing: true,
       aspect: [4, 5],
-      quality: 0.85,
+      quality: 0.55,
     });
     if (!result.canceled && result.assets?.[0]?.uri) {
       setPickedImageUri(result.assets[0].uri);

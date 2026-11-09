@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { AppState, AppStateStatus } from "react-native";
 import { authService, LoginResponse, UserCreateInput, UserRead } from "@/services/authService";
 import { setAuthToken, getStoredAuthToken, onSessionRevokedAnotherDevice } from "@/services/api";
 import { websocketService } from "@/services/websocketService";
@@ -98,10 +99,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const unsubscribe = onSessionRevokedAnotherDevice(() => {
       logout();
     });
+
+    // WhatsApp-style active heartbeat check (every 15s while logged in)
+    const heartbeatInterval = setInterval(() => {
+      if (token) {
+        authService.checkSession().catch(() => null);
+      }
+    }, 15000);
+
+    // WhatsApp-style app focus / resume check (runs immediately when user opens/returns to app)
+    const appStateSub = AppState.addEventListener("change", (nextState: AppStateStatus) => {
+      if (nextState === "active" && token) {
+        authService.checkSession().catch(() => null);
+      }
+    });
+
     return () => {
       unsubscribe();
+      clearInterval(heartbeatInterval);
+      appStateSub.remove();
     };
-  }, []);
+  }, [token]);
 
   const login = async (email: string, password: string) => {
     setIsLoading(true);

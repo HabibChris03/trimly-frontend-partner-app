@@ -341,9 +341,6 @@ export default function EditProfileScreen() {
       setSalonId("");
       setVerifiedSalonName(null);
       setLeaveSalonModalVisible(false);
-      if (refreshUser) {
-        await refreshUser().catch(() => null);
-      }
       showToast(
         language === "fr"
           ? "Vous avez quitté le salon avec succès. Vous opérez désormais en tant que professionnel solo."
@@ -382,9 +379,6 @@ export default function EditProfileScreen() {
       setSalonId("");
       setVerifiedSalonName(null);
       setSwitchToSoloModalVisible(false);
-      if (refreshUser) {
-        await refreshUser().catch(() => null);
-      }
       showToast(
         language === "fr"
           ? "Compte converti en barbier solo avec succès."
@@ -499,11 +493,15 @@ export default function EditProfileScreen() {
       mediaTypes: ["images"],
       allowsEditing: true,
       aspect: [1, 1],
-      quality: 0.85,
+      quality: 0.55,
     });
 
     if (!result.canceled && result.assets[0]) {
-      setAvatarUri(result.assets[0].uri);
+      const chosenUri = result.assets[0].uri;
+      setAvatarUri(chosenUri);
+      if (updateUser) {
+        updateUser({ avatar_url: chosenUri, logo_url: chosenUri });
+      }
       showToast("Avatar image updated from gallery.", "success");
     }
   };
@@ -519,11 +517,15 @@ export default function EditProfileScreen() {
     const result = await ImagePicker.launchCameraAsync({
       allowsEditing: true,
       aspect: [1, 1],
-      quality: 0.85,
+      quality: 0.55,
     });
 
     if (!result.canceled && result.assets[0]) {
-      setAvatarUri(result.assets[0].uri);
+      const chosenUri = result.assets[0].uri;
+      setAvatarUri(chosenUri);
+      if (updateUser) {
+        updateUser({ avatar_url: chosenUri, logo_url: chosenUri });
+      }
       showToast("Photo captured and set as avatar.", "success");
     }
   };
@@ -560,9 +562,6 @@ export default function EditProfileScreen() {
         });
       }
 
-      if (refreshUser) {
-        await refreshUser().catch(() => null);
-      }
       showToast("Profile details updated successfully.", "success");
       router.back();
     } catch (err: any) {

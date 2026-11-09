@@ -215,6 +215,15 @@ export const authService = {
   /**
    * Clear active auth session on client and server.
    */
+    /**
+   * Heartbeat to verify session is still active on this device (WhatsApp single-device model).
+   */
+  async checkSession(): Promise<{ status: string; active_device_name?: string }> {
+    return apiRequest<{ status: string; active_device_name?: string }>("/api/v1/auth/session-check", {
+      method: "GET",
+    });
+  },
+
   async logout() {
     try {
       await apiRequest("/api/v1/auth/logout", { method: "POST" });

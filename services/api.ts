@@ -1,3 +1,4 @@
+import { getDeviceHeaders } from "./deviceService";
 // Base API configuration and HTTP client for Trimly REST API
 
 export const API_BASE_URL = "https://api.trimly237.com";
@@ -206,8 +207,10 @@ export async function apiRequest<T = any>(
     }
   }
 
+  const deviceHeaders = await getDeviceHeaders().catch(() => ({}));
   const reqHeaders: Record<string, string> = {
     "Accept": "application/json",
+    ...deviceHeaders,
     ...(headers as Record<string, string>),
   };
 

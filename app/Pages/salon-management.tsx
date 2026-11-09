@@ -171,7 +171,7 @@ export default function SalonManagementScreen() {
       mediaTypes: ["images"],
       allowsEditing: true,
       aspect: [1, 1],
-      quality: 0.85,
+      quality: 0.55,
     });
 
     if (!result.canceled && result.assets[0]) {
@@ -190,7 +190,7 @@ export default function SalonManagementScreen() {
     const result = await ImagePicker.launchCameraAsync({
       allowsEditing: true,
       aspect: [1, 1],
-      quality: 0.85,
+      quality: 0.55,
     });
 
     if (!result.canceled && result.assets[0]) {

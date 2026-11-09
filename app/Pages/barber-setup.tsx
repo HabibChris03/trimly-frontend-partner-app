@@ -210,7 +210,7 @@ export default function BarberSetupScreen() {
       mediaTypes: ["images"],
       allowsEditing: true,
       aspect: [1, 1],
-      quality: 0.85,
+      quality: 0.55,
     });
     if (!result.canceled && result.assets[0]) {
       setAvatarUri(result.assets[0].uri);
@@ -227,7 +227,7 @@ export default function BarberSetupScreen() {
     const result = await ImagePicker.launchCameraAsync({
       allowsEditing: true,
       aspect: [1, 1],
-      quality: 0.85,
+      quality: 0.55,
     });
     if (!result.canceled && result.assets[0]) {
       setAvatarUri(result.assets[0].uri);
@@ -245,7 +245,7 @@ export default function BarberSetupScreen() {
       mediaTypes: ["images"],
       allowsEditing: true,
       aspect: [1, 1],
-      quality: 0.85,
+      quality: 0.55,
     });
     if (!result.canceled && result.assets[0]) {
       setPortfolioUris([...portfolioUris, result.assets[0].uri]);

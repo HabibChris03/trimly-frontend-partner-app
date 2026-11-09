@@ -420,7 +420,7 @@ export default function ManageServicesScreen() {
         mediaTypes: ImagePicker.MediaTypeOptions.Images,
         allowsEditing: true,
         aspect: [4, 3],
-        quality: 0.85,
+        quality: 0.55,
       });
       if (!result.canceled && result.assets?.[0]?.uri) {
         setImageUrl(result.assets[0].uri);
