@@ -28,6 +28,8 @@ import { barberService } from "@/services/barberService";
 import { authService } from "@/services/authService";
 import { useSalonFloor } from "@/hooks/useSalonFloor";
 import { openWhatsApp, SUPPORT_WHATSAPP_NUMBER } from "@/utils/whatsapp";
+import { resetAllBarberTutorials, startBarberAppTour } from "@/components/barber/PageTutorialModal";
+import { FULL_BARBER_APP_TOUR } from "@/constants/barberTutorials";
 
 type DutyStatus = "active" | "on_break" | "off_duty";
 
@@ -1510,7 +1512,10 @@ export default function BarberProfileSettingsScreen() {
 
           <TouchableOpacity
             activeOpacity={0.7}
-            onPress={() => router.push("/Pages/tutorials" as any)}
+            onPress={async () => {
+              await resetAllBarberTutorials();
+              startBarberAppTour(FULL_BARBER_APP_TOUR);
+            }}
             style={styles.menuRowItem}
           >
             <View style={[styles.menuIconCircle, { backgroundColor: colors.elevated }]}>
@@ -1522,8 +1527,8 @@ export default function BarberProfileSettingsScreen() {
               </Text>
               <Text style={[styles.menuItemSub, { color: colors.secondaryText }]}>
                 {language === "fr"
-                  ? "Relancer les guides interactifs pas-à-pas à tout moment"
-                  : "Go over the interactive step-by-step guides anytime"}
+                  ? "Relancer la visite guidée qui pointe sur chaque bouton"
+                  : "Restart the interactive pointer tour across all buttons & pages"}
               </Text>
             </View>
             <Ionicons name="chevron-forward" size={18} color={colors.secondaryText} />

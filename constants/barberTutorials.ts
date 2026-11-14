@@ -5,262 +5,78 @@ export const BARBER_DASHBOARD_TUTORIAL: {
   subtitle: string;
   steps: TutorialStep[];
 } = {
-  title: "Barber Dashboard Walkthrough 💈",
-  subtitle: "Everything you need to run your daily barbershop operations",
+  title: "Dashboard & Live Shop Controls 💈",
+  subtitle: "Every button on your Dashboard screen",
   steps: [
     {
-      title: "1. Auto-Confirm Bookings",
-      badge: "Automation",
+      title: "1. Shop Profile & Greeting Header",
+      badge: "Dashboard • Top Left",
+      icon: "person-circle-outline",
+      route: "/(barbers)",
+      spotZone: "top-left",
+      actionLabel: "Your Shop Profile",
+      description:
+        "Tap your avatar or shop name at the top-left to open your barber profile.",
+    },
+    {
+      title: "2. Notifications Bell Button",
+      badge: "Dashboard • Top Right",
+      icon: "notifications-outline",
+      route: "/(barbers)",
+      spotZone: "top-right-bell",
+      actionLabel: "New Bookings & Alerts",
+      description:
+        "Tap the bell button to see incoming client bookings and salon invitations.",
+    },
+    {
+      title: "3. Tutorial Help (?) Button",
+      badge: "Dashboard • Top Right",
+      icon: "help-circle-outline",
+      route: "/(barbers)",
+      spotZone: "top-right-help",
+      actionLabel: "Replay Guide",
+      description:
+        "Tap this '?' button anytime to replay this interactive button guide.",
+    },
+    {
+      title: "4. Auto-Confirm Bookings Switch",
+      badge: "Dashboard • Automation",
       icon: "flash-outline",
-      gesture: "toggle",
-      actionLabel: "⚡ Toggle Auto-Confirm ON",
+      route: "/(barbers)",
+      spotZone: "hero-banner",
+      actionLabel: "Toggle Auto-Confirm ON/OFF",
       description:
-        "Toggle Auto-Confirm ON for instant bookings, or turn it OFF to review new client appointment requests and manually Accept or Decline.",
-      tip: "Turn this ON during your normal busy hours to let clients book seamlessly without waiting for your response.",
+        "Turn Auto-Confirm ON for instant client bookings, or OFF to approve each request manually.",
     },
     {
-      title: "2. Today's Live Metrics",
-      badge: "Real-Time Stats",
+      title: "5. Today's Live Revenue, Cuts & Stars",
+      badge: "Dashboard • Stats Row",
       icon: "stats-chart-outline",
-      gesture: "tap",
-      actionLabel: "📊 Today: 35,000 FCFA • 4.9★",
+      route: "/(barbers)",
+      spotZone: "horizontal-cards",
+      actionLabel: "Revenue • Cuts • Rating",
       description:
-        "Track today's total revenue in FCFA, the number of haircuts completed, and your live verified star rating from client reviews.",
-      tip: "Metrics update automatically every time you complete an appointment.",
+        "See today's total money earned in FCFA, completed haircuts, and your verified star rating.",
     },
     {
-      title: "3. Salon Lounge Capacity",
-      badge: "Database Synced",
+      title: "6. Salon Chairs Capacity & 'Manage'",
+      badge: "Dashboard • Chairs",
       icon: "business-outline",
-      gesture: "tap",
-      actionLabel: "💈 Manage: 4 Active Chairs",
+      route: "/(barbers)",
+      spotZone: "style-pills",
+      actionLabel: "Active Chairs • Tap Manage",
       description:
-        "Displays your active styling chairs count. This value is stored in the database to allow simultaneous bookings up to your declared capacity.",
-      tip: "Tap 'Manage' anytime to adjust chair numbers when you add new stations or expand staff.",
+        "Shows your active styling chairs count. Tap 'Manage' to change how many chairs can be booked at once.",
     },
     {
-      title: "4. Today's Agenda & Timeline",
-      badge: "Appointments",
+      title: "7. Today's Agenda & '+ Add New' Service",
+      badge: "Dashboard • Agenda & Menu",
       icon: "calendar-outline",
-      gesture: "tap",
-      actionLabel: "📅 Open Client Card • 2:00 PM",
+      route: "/(barbers)",
+      spotZone: "main-list",
+      actionLabel: "Client Cards & '+ Add New'",
       description:
-        "Your chronological daily schedule. See client names, requested cuts, scheduled times, and status badges (Completed, Current, Upcoming).",
-      tip: "Tap on any client card to view contact details, phone number, and start the haircut session.",
-    },
-    {
-      title: "5. Your Services Menu",
-      badge: "Quick Management",
-      icon: "cut-outline",
-      gesture: "tap",
-      actionLabel: "➕ Add New Haircut Service",
-      description:
-        "Quickly view, edit, or add new haircuts. Tap '+ Add New' to open the full-screen service creator with custom durations, photo showcase, and FCFA prices.",
-      tip: "Setting accurate durations ensures calendar booking slots step by your exact service interval.",
-    },
-  ],
-};
-
-export const MANAGE_SERVICES_TUTORIAL: {
-  title: string;
-  subtitle: string;
-  steps: TutorialStep[];
-} = {
-  title: "Services & Pricing Guide ✂️",
-  subtitle: "Build your hairstyle menu with custom durations and pricing",
-  steps: [
-    {
-      title: "1. Hairstyles vs Extra Add-ons",
-      badge: "Catalog Organization",
-      icon: "layers-outline",
-      gesture: "tap",
-      actionLabel: "🗂️ Switch Tab: Primary / Add-ons",
-      description:
-        "Use the top tabs to separate primary hairstyles (which reserve calendar appointment slots) from quick extra add-ons (beard oil, face scrub).",
-      tip: "Extra add-ons won't take up extra calendar time and can be added alongside primary cuts.",
-    },
-    {
-      title: "2. Categories & Vector Icons",
-      badge: "Browsing",
-      icon: "pricetags-outline",
-      gesture: "tap",
-      actionLabel: "🏷️ Pick Category: Fades / Braids",
-      description:
-        "Organize cuts into Braids, Fades, Weaves, Silk Press, Beard, and more. Tap '+ Add New Category' to create custom categories that save to the database.",
-      tip: "Clients can filter your menu by category when browsing your public profile.",
-    },
-    {
-      title: "3. Barber-Controlled Duration",
-      badge: "Calendar Partitioning",
-      icon: "time-outline",
-      gesture: "tap",
-      actionLabel: "⏱️ Set Duration: 45 Mins",
-      description:
-        "You dictate the duration using 10 quick presets (15m to 4h) or fine-tuning steppers. Client booking slots on the calendar will step by this exact duration!",
-      tip: "For long sessions like Knotless Braids, set 120m or 180m so your calendar is never double-booked.",
-    },
-    {
-      title: "4. FCFA Pricing & Quick Shortcuts",
-      badge: "Currency",
-      icon: "cash-outline",
-      gesture: "tap",
-      actionLabel: "💵 Tap Price: 5,000 FCFA",
-      description:
-        "Set standard prices in FCFA with one-tap shortcuts (5,000 to 50,000 FCFA) or type any custom amount.",
-      tip: "Competitive, transparent pricing increases conversion on the client discovery map.",
-    },
-    {
-      title: "5. Showcase Design Photos",
-      badge: "Visual Lookbook",
-      icon: "camera-outline",
-      gesture: "swipe",
-      actionLabel: "📸 Upload HD Haircut Photo",
-      description:
-        "Upload high-definition photos of your cuts directly from your phone gallery. Photos are uploaded to Cloudinary and displayed to clients before booking.",
-      tip: "Services with HD showcase photos receive significantly higher booking rates.",
-    },
-  ],
-};
-
-export const SALON_MANAGEMENT_TUTORIAL: {
-  title: string;
-  subtitle: string;
-  steps: TutorialStep[];
-} = {
-  title: "Salon Facilities & Chairs Guide 🏢",
-  subtitle: "Configure your shop capacity, storefront photos, and branding",
-  steps: [
-    {
-      title: "1. Multi-Chair Salon Switch",
-      badge: "Business Type",
-      icon: "business-outline",
-      gesture: "toggle",
-      actionLabel: "🔄 Toggle Multi-Chair Salon ON",
-      description:
-        "Toggle whether you operate as a multi-chair salon lounge or an independent solo barber shop.",
-      tip: "Multi-chair salons can have multiple client appointments booked at the exact same hour.",
-    },
-    {
-      title: "2. Working Chairs / Stations",
-      badge: "Capacity Persistence",
-      icon: "grid-outline",
-      gesture: "tap",
-      actionLabel: "💺 Set Active Chairs: 5",
-      description:
-        "Enter your active styling chairs count (e.g. 5). When saved, this persists into the database and syncs live with your Barber Dashboard.",
-      tip: "The booking engine uses this capacity number to prevent overbooking your salon.",
-    },
-    {
-      title: "3. Logo & Storefront Photo",
-      badge: "Shop Branding",
-      icon: "image-outline",
-      gesture: "swipe",
-      actionLabel: "🏪 Upload Shop Exterior Photo",
-      description:
-        "Upload your official business logo or capture a camera photo of your shop's exterior so clients easily recognize your establishment.",
-      tip: "Clean storefront photos build trust with new first-time clients.",
-    },
-    {
-      title: "4. Amenities & Atmosphere",
-      badge: "Client Experience",
-      icon: "sparkles-outline",
-      gesture: "tap",
-      actionLabel: "✨ Select Perks: AC • WiFi • VIP",
-      description:
-        "Describe your salon atmosphere, VIP lounges, air conditioning, complimentary drinks, and parking facilities.",
-      tip: "Mentioning perks like free WiFi or VIP seating helps you stand out in search results.",
-    },
-  ],
-};
-
-export const MANAGE_STAFF_TUTORIAL: {
-  title: string;
-  subtitle: string;
-  steps: TutorialStep[];
-} = {
-  title: "Staff & Stylists Management Guide 👥",
-  subtitle: "Build, invite, and manage your salon barber team",
-  steps: [
-    {
-      title: "1. Search & Official Invites",
-      badge: "Recruitment",
-      icon: "person-add-outline",
-      gesture: "tap",
-      actionLabel: "📩 Send Official Invite Now",
-      description:
-        "Search registered barbers and stylists by name or phone. Tap 'Send Official Invite Now' to dispatch in-app push notifications and email invitations.",
-      tip: "If you're not ready to notify them yet, choose 'Save as Draft (Still to Send)'.",
-    },
-    {
-      title: "2. Active Stylists Roster",
-      badge: "Team Management",
-      icon: "people-outline",
-      gesture: "toggle",
-      actionLabel: "🟢 Set Barber Status: Active",
-      description:
-        "Manage registered barbers working under your salon. Toggle their real-time duty status between Active, On Break, or Off Duty.",
-      tip: "Barbers set to 'Off Duty' will not appear as available for walk-ins or bookings.",
-    },
-    {
-      title: "3. Pending Invitations Tab",
-      badge: "Tracking",
-      icon: "time-outline",
-      gesture: "tap",
-      actionLabel: "⏳ Check Pending Invites",
-      description:
-        "Track invitations awaiting acceptance by stylists. You can revoke any pending invitation with a single tap if plans change.",
-      tip: "Stylists receive instant alerts on their phone when an invite is waiting for them.",
-    },
-    {
-      title: "4. Drafts (Still to Send)",
-      badge: "Staging",
-      icon: "document-text-outline",
-      gesture: "tap",
-      actionLabel: "📤 Dispatch Queued Drafts",
-      description:
-        "All queued drafts are safely stored in the database. When ready to officially bring them on board, tap 'Send Official Invite'.",
-      tip: "Drafts allow you to assemble a team roster before officially launching your salon.",
-    },
-  ],
-};
-
-export const BARBER_EARNINGS_TUTORIAL: {
-  title: string;
-  subtitle: string;
-  steps: TutorialStep[];
-} = {
-  title: "Earnings & Payouts Guide 💰",
-  subtitle: "Track every franc you earn and withdraw cash instantly!",
-  steps: [
-    {
-      title: "1. See How Much You Made",
-      badge: "Real-Time Cash",
-      icon: "stats-chart-outline",
-      gesture: "tap",
-      actionLabel: "📈 Filter: Today / This Week",
-      description:
-        "Tap the buttons for Today, This Week, or This Month to see all the money you earned from giving great haircuts!",
-      tip: "Every time you finish cutting someone's hair, your total goes up automatically.",
-    },
-    {
-      title: "2. Your Ready-to-Withdraw Balance",
-      badge: "Ready Money",
-      icon: "wallet-outline",
-      gesture: "tap",
-      actionLabel: "💳 Available: 85,000 FCFA",
-      description:
-        "This green number is real money waiting for you. It is 100% yours and ready to be sent to your phone wallet anytime.",
-      tip: "You don't have to wait for the end of the month to take out your money.",
-    },
-    {
-      title: "3. Cash Out to MTN or Orange Money",
-      badge: "Fast Payout",
-      icon: "cash-outline",
-      gesture: "tap",
-      actionLabel: "📲 Withdraw to MTN / Orange",
-      description:
-        "Tap the big 'Request Withdrawal' button, choose MTN MoMo or Orange Money, and the money gets sent straight to your phone!",
-      tip: "Make sure your Mobile Money phone number matches your name.",
+        "Tap any client card to see their phone number and start cutting, or scroll down and tap '+ Add New' to add haircuts.",
     },
   ],
 };
@@ -270,48 +86,140 @@ export const BOOKINGS_SCHEDULE_TUTORIAL: {
   subtitle: string;
   steps: TutorialStep[];
 } = {
-  title: "Appointments & Schedule Guide 📅",
-  subtitle: "Never miss a customer and manage your chairs like a boss!",
+  title: "Navigation Bar & Schedule Queue 📅",
+  subtitle: "Every button on the Bottom Bar & Schedule screen",
   steps: [
     {
-      title: "1. Pick Any Day on the Calendar",
-      badge: "Day Switcher",
+      title: "8. Dashboard Tab (Bottom Nav Bar)",
+      badge: "Bottom Bar • Tab 1",
+      icon: "home-outline",
+      route: "/(barbers)",
+      spotZone: "nav-tab-1",
+      actionLabel: "Dashboard Tab",
+      description:
+        "Tap the Home icon at the bottom-left anytime to return to your main dashboard.",
+    },
+    {
+      title: "9. Schedule Tab (Bottom Nav Bar)",
+      badge: "Bottom Bar • Tab 2",
       icon: "calendar-outline",
-      gesture: "tap",
-      actionLabel: "📆 Select Day: Today • 6 Cuts",
+      route: "/(barbers)/bookings",
+      spotZone: "nav-tab-2",
+      actionLabel: "Schedule & Queue Tab",
       description:
-        "Tap on any day at the top to see who is coming for a haircut today, tomorrow, or later this week.",
-      tip: "A bright dot under a date means you have customers booked on that day.",
+        "Tap the Calendar icon on the bottom bar to open your live client queue.",
     },
     {
-      title: "2. Check New Booking Requests",
-      badge: "Incoming Clients",
-      icon: "notifications-outline",
-      gesture: "tap",
-      actionLabel: "✅ Accept Client Booking",
+      title: "10. Refresh & Work Hours Buttons",
+      badge: "Schedule • Top Right",
+      icon: "time-outline",
+      route: "/(barbers)/bookings",
+      spotZone: "top-right-settings",
+      actionLabel: "Refresh & Work Hours",
       description:
-        "When a client books, you see their name, haircut, and time. Tap the green checkmark to accept or red cross to decline.",
-      tip: "If you turn Auto-Confirm ON, bookings are confirmed automatically so you don't even have to tap!",
+        "Tap the refresh button to sync bookings or the clock icon to set your opening hours.",
     },
     {
-      title: "3. Start the Haircut with the Client Code",
-      badge: "Arrival Code",
-      icon: "cut-outline",
-      gesture: "pin",
-      actionLabel: "🔐 Enter Client PIN: 4 8 2 9",
+      title: "11. Search & Status Filter Pills",
+      badge: "Schedule • Filters",
+      icon: "funnel-outline",
+      route: "/(barbers)/bookings",
+      spotZone: "search-bar",
+      actionLabel: "All • Upcoming • In Chair • Completed",
       description:
-        "When the customer sits down in your chair, ask them for their 4-digit secret code and type it in. This lets Trimly know the haircut started!",
-      tip: "Using the code protects you and proves the customer arrived on time.",
+        "Search any client by name or tap the status pills to filter your daily queue.",
     },
     {
-      title: "4. Finish Cut & Get Paid",
-      badge: "Complete & Earn",
-      icon: "checkmark-circle-outline",
-      gesture: "tap",
-      actionLabel: "🎉 Finish Cut & Credit Wallet",
+      title: "12. Accept, Enter 4-Digit PIN & Finish Cut",
+      badge: "Schedule • Client Card",
+      icon: "key-outline",
+      route: "/(barbers)/bookings",
+      spotZone: "main-list",
+      actionLabel: "Accept -> Enter PIN -> Finish Cut",
       description:
-        "Once you finish brushing them off and styling, tap 'Finish Appointment'. Your money is added to your wallet right away!",
-      tip: "Always smile and thank the customer so they leave you a 5-star review.",
+        "Tap Accept, enter the client's 4-digit Arrival PIN when they sit down, and tap Finish when done to get paid!",
+    },
+  ],
+};
+
+export const BARBER_EARNINGS_TUTORIAL: {
+  title: string;
+  subtitle: string;
+  steps: TutorialStep[];
+} = {
+  title: "Earnings & Mobile Money Payouts 💰",
+  subtitle: "Every button on your Earnings screen",
+  steps: [
+    {
+      title: "13. Earnings Tab (Bottom Nav Bar)",
+      badge: "Bottom Bar • Tab 3",
+      icon: "stats-chart-outline",
+      route: "/(barbers)/earnings",
+      spotZone: "nav-tab-3",
+      actionLabel: "Earnings & Payouts Tab",
+      description:
+        "Tap the Chart icon on the bottom bar to check your wallet balance and withdraw cash.",
+    },
+    {
+      title: "14. Statement & Export Button",
+      badge: "Earnings • Top Right",
+      icon: "document-text-outline",
+      route: "/(barbers)/earnings",
+      spotZone: "top-right-help",
+      actionLabel: "Financial Statement",
+      description:
+        "Tap the document icon at the top-right to view or download your full payout statement.",
+    },
+    {
+      title: "15. Period Filter Tabs (Today / Week / Month)",
+      badge: "Earnings • Time Filter",
+      icon: "calendar-number-outline",
+      route: "/(barbers)/earnings",
+      spotZone: "search-bar",
+      actionLabel: "Today • Week • Month • All",
+      description:
+        "Tap any period button to see how much money you earned today, this week, or this month.",
+    },
+    {
+      title: "16. Available Balance & 'Request Withdrawal'",
+      badge: "Earnings • Cashout",
+      icon: "cash-outline",
+      route: "/(barbers)/earnings",
+      spotZone: "hero-banner",
+      actionLabel: "Withdraw to MTN MoMo / Orange",
+      description:
+        "Tap 'Request Withdrawal' on your balance card to send money straight to your MTN MoMo or Orange Money phone!",
+    },
+  ],
+};
+
+export const MANAGE_SERVICES_TUTORIAL: {
+  title: string;
+  subtitle: string;
+  steps: TutorialStep[];
+} = {
+  title: "Services Menu & FCFA Pricing ✂️",
+  subtitle: "Every button on the Manage Services page",
+  steps: [
+    {
+      title: "17. Primary Hairstyles vs Extra Add-ons Tabs",
+      badge: "Services • Top Tabs",
+      icon: "layers-outline",
+      route: "/Pages/manage-services",
+      spotZone: "search-bar",
+      actionLabel: "Hairstyles / Extra Add-ons",
+      description:
+        "Switch between main haircuts (which reserve calendar slots) and quick add-ons like beard oil.",
+    },
+    {
+      title: "18. Add Service, Duration & FCFA Price",
+      badge: "Services • Creator",
+      icon: "add-circle-outline",
+      route: "/Pages/manage-services",
+      spotZone: "main-list",
+      actionLabel: "+ Add Cut • Duration • Price • Photo",
+      description:
+        "Tap '+ Add New' to pick a category, set cut duration (15m–4h), set FCFA price, and upload a photo.",
     },
   ],
 };
@@ -321,48 +229,18 @@ export const AVAILABILITY_TUTORIAL: {
   subtitle: string;
   steps: TutorialStep[];
 } = {
-  title: "Work Hours & Days Off Guide ⏰",
-  subtitle: "Tell clients exactly when your shop is open so you never get booked when resting!",
+  title: "Work Hours & Days Off ⏰",
+  subtitle: "Every button on the Availability page",
   steps: [
     {
-      title: "1. Set When You Open & Close",
-      badge: "Shop Hours",
+      title: "19. Open/Close Hours, Breaks & Days Off",
+      badge: "Availability • Schedule",
       icon: "time-outline",
-      gesture: "tap",
-      actionLabel: "🕘 Open: 08:30 AM - 08:00 PM",
+      route: "/Pages/availability",
+      spotZone: "hero-banner",
+      actionLabel: "Toggle Days ON/OFF & Set Hours",
       description:
-        "Choose what time your doors open in the morning and when you close at night for each day of the week.",
-      tip: "Customers can only pick appointment times that fall within your open hours.",
-    },
-    {
-      title: "2. Turn Days Off ON or OFF",
-      badge: "Rest Days",
-      icon: "sunny-outline",
-      gesture: "toggle",
-      actionLabel: "🌴 Toggle Sunday Off-Day",
-      description:
-        "Taking Sunday or Monday off? Simply switch the day toggle OFF. The app will block clients from booking on your rest days.",
-      tip: "Resting is important! Turn off days whenever you need a break.",
-    },
-    {
-      title: "3. Lunch & Break Times",
-      badge: "Quick Breaks",
-      icon: "cafe-outline",
-      gesture: "tap",
-      actionLabel: "☕ Add Break: 1:00 PM - 2:00 PM",
-      description:
-        "Need an hour for lunch or prayers? Add break intervals so no one books during your meal or rest times.",
-      tip: "Your calendar automatically reserves your break slots so you can eat in peace.",
-    },
-    {
-      title: "4. Emergency 'Shop Closed' Switch",
-      badge: "Instant Pause",
-      icon: "power-outline",
-      gesture: "toggle",
-      actionLabel: "🛑 Pause Shop Bookings Today",
-      description:
-        "If you have an emergency or rain blocks your salon, switch your shop status to 'Closed Today' with one tap.",
-      tip: "This prevents any new bookings while you handle your personal tasks.",
+        "Toggle any day ON or OFF, tap the time boxes to set opening/closing hours, or add lunch breaks.",
     },
   ],
 };
@@ -372,38 +250,132 @@ export const PORTFOLIO_TUTORIAL: {
   subtitle: string;
   steps: TutorialStep[];
 } = {
-  title: "Haircut Showcase & Photos 📸",
-  subtitle: "Show off your freshest cuts so new clients run to your shop!",
+  title: "Haircut Portfolio & Showcase 📸",
+  subtitle: "Every button on the Portfolio page",
   steps: [
     {
-      title: "1. Snap Fresh Photos of Every Cut",
-      badge: "Camera & Gallery",
+      title: "20. Upload Fresh Haircut Photos",
+      badge: "Portfolio • Upload",
       icon: "camera-outline",
-      gesture: "swipe",
-      actionLabel: "📷 Snap or Pick Fresh Cut",
+      route: "/Pages/portfolio",
+      spotZone: "hero-banner",
+      actionLabel: "+ Add Photo from Camera/Gallery",
       description:
-        "After finishing a fire haircut, fade, or braids, ask your customer if you can take a quick picture from the side or back.",
-      tip: "Good lighting near a window or ring light makes your cuts look 10 times crisper!",
+        "Tap the upload button to post HD photos of your fades and braids so clients can book that exact look.",
+    },
+  ],
+};
+
+export const SALON_MANAGEMENT_TUTORIAL: {
+  title: string;
+  subtitle: string;
+  steps: TutorialStep[];
+} = {
+  title: "Salon Chairs, Storefront & Amenities 🏢",
+  subtitle: "Every button on the Salon Management page",
+  steps: [
+    {
+      title: "21. Multi-Chair Switch & Working Chairs Count",
+      badge: "Salon • Capacity",
+      icon: "grid-outline",
+      route: "/Pages/salon-management",
+      spotZone: "hero-banner",
+      actionLabel: "Set Working Chairs & Storefront Photo",
+      description:
+        "Set your active styling chairs count, upload your shop storefront photo, and select perks like AC & WiFi.",
+    },
+  ],
+};
+
+export const MANAGE_STAFF_TUTORIAL: {
+  title: string;
+  subtitle: string;
+  steps: TutorialStep[];
+} = {
+  title: "Staff Invites & Barber Roster 👥",
+  subtitle: "Every button on the Manage Staff page",
+  steps: [
+    {
+      title: "22. Search Barbers & Send Official Invites",
+      badge: "Staff • Recruitment",
+      icon: "person-add-outline",
+      route: "/Pages/manage-staff",
+      spotZone: "hero-banner",
+      actionLabel: "Invite Stylists & Set Duty Status",
+      description:
+        "Search registered barbers to send salon invitations, and toggle your team's status between Active, On Break, or Off Duty.",
+    },
+  ],
+};
+
+export const PARTNER_PROFILE_SETTINGS_TUTORIAL: {
+  title: string;
+  subtitle: string;
+  steps: TutorialStep[];
+} = {
+  title: "Profile, Salon Mode & Preferences ⚙️",
+  subtitle: "Every button on your Profile & Settings tab",
+  steps: [
+    {
+      title: "23. Profile Tab (Bottom Nav Bar)",
+      badge: "Bottom Bar • Tab 4",
+      icon: "person-outline",
+      route: "/(barbers)/profile",
+      spotZone: "nav-tab-4",
+      actionLabel: "Profile & Operations Tab",
+      description:
+        "Tap the Person icon at the bottom-right to open your shop tools, salon invites, and settings.",
     },
     {
-      title: "2. Pick Which Service It Matches",
-      badge: "Tag Your Style",
-      icon: "pricetag-outline",
-      gesture: "tap",
-      actionLabel: "🏷️ Tag: Mid Drop Fade",
+      title: "24. Shop Photo, Mode Switch & 'Join a Salon'",
+      badge: "Profile • Top Card",
+      icon: "business-outline",
+      route: "/(barbers)/profile",
+      spotZone: "hero-banner",
+      actionLabel: "Avatar • Solo/Salon Mode • Join Salon",
       description:
-        "Tag the photo with the right cut: Fade, Waves, Knotless Braids, or Beard Trim so clients know what to order.",
-      tip: "Clients love tapping on a photo and hitting 'Book This Exact Look'.",
+        "Tap your photo to update it instantly, switch between Solo Barber and Multi-Chair Salon, or accept an invite to Join a Salon.",
     },
     {
-      title: "3. Watch Your Bookings Multiply!",
-      badge: "More Customers",
-      icon: "sparkles-outline",
-      gesture: "tap",
-      actionLabel: "🚀 Publish to Public Lookbook",
+      title: "25. Language, Dark Mode, Updates & Replay Tutorials",
+      badge: "Profile • Preferences",
+      icon: "play-circle-outline",
+      route: "/(barbers)/profile",
+      spotZone: "main-list",
+      actionLabel: "Language • Updates • Replay Tutorials",
       description:
-        "Barbers with 5 or more sharp photos in their portfolio get 3 times more bookings on the Trimly map!",
-      tip: "Update your portfolio weekly with your newest work to stay trending.",
+        "Switch between English and French, check for app updates, chat with Admin Support, or tap 'Replay App Tutorials' anytime!",
+    },
+  ],
+};
+
+export const FULL_BARBER_APP_TOUR: {
+  title: string;
+  subtitle: string;
+  steps: TutorialStep[];
+} = {
+  title: "Complete Partner App Tour 🚀",
+  subtitle: "Every button and screen shown step-by-step",
+  steps: [
+    ...BARBER_DASHBOARD_TUTORIAL.steps,
+    ...BOOKINGS_SCHEDULE_TUTORIAL.steps,
+    ...BARBER_EARNINGS_TUTORIAL.steps,
+    ...MANAGE_SERVICES_TUTORIAL.steps,
+    ...AVAILABILITY_TUTORIAL.steps,
+    ...PORTFOLIO_TUTORIAL.steps,
+    ...SALON_MANAGEMENT_TUTORIAL.steps,
+    ...MANAGE_STAFF_TUTORIAL.steps,
+    ...PARTNER_PROFILE_SETTINGS_TUTORIAL.steps,
+    {
+      title: "26. You're Ready! Back to Dashboard",
+      badge: "Tour Complete",
+      icon: "checkmark-circle-outline",
+      route: "/(barbers)",
+      spotZone: "nav-tab-1",
+      actionLabel: "Start Running Your Shop!",
+      description:
+        "You now know every single button in Trimly Partner! Tap Finish to start growing your business.",
+      tip: "Replay anytime from Profile -> Preferences -> Replay App Tutorials.",
     },
   ],
 };

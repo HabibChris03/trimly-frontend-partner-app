@@ -14,6 +14,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import PageTutorialModal, {
   TutorialStep,
   resetAllBarberTutorials,
+  startBarberAppTour,
 } from "@/components/barber/PageTutorialModal";
 import {
   BARBER_DASHBOARD_TUTORIAL,
@@ -24,6 +25,8 @@ import {
   BOOKINGS_SCHEDULE_TUTORIAL,
   AVAILABILITY_TUTORIAL,
   PORTFOLIO_TUTORIAL,
+  PARTNER_PROFILE_SETTINGS_TUTORIAL,
+  FULL_BARBER_APP_TOUR,
 } from "@/constants/barberTutorials";
 
 interface TutorialCategory {
@@ -43,6 +46,17 @@ interface TutorialCategory {
 }
 
 const PARTNER_TUTORIALS: TutorialCategory[] = [
+  {
+    key: "partner_full_tour",
+    titleEn: "Full Partner App Tour (All Buttons & Pages)",
+    titleFr: "Visite Complète Partenaire (Tous les Boutons)",
+    descEn: "Navigates across every screen and points directly at every button and bottom tab.",
+    descFr: "Navigue sur chaque page et pointe directement sur chaque bouton et la barre du bas.",
+    icon: "compass-outline",
+    badgeEn: "Complete Tour",
+    badgeFr: "Visite Complète",
+    tutorialData: FULL_BARBER_APP_TOUR,
+  },
   {
     key: "partner_dashboard",
     titleEn: "Dashboard & Live Operations",
@@ -130,6 +144,17 @@ const PARTNER_TUTORIALS: TutorialCategory[] = [
     badgeEn: "Team Roster",
     badgeFr: "Gestion Équipe",
     tutorialData: MANAGE_STAFF_TUTORIAL,
+  },
+  {
+    key: "partner_profile",
+    titleEn: "Profile, Duty Status & Settings",
+    titleFr: "Profil, Statut de Service & Paramètres",
+    descEn: "Switch active/break/off-duty status, join a salon, change language, or replay tutorials.",
+    descFr: "Changez votre statut de service, rejoignez un salon, changez la langue ou relancez les guides.",
+    icon: "person-circle-outline",
+    badgeEn: "Settings",
+    badgeFr: "Paramètres",
+    tutorialData: PARTNER_PROFILE_SETTINGS_TUTORIAL,
   },
 ];
 
@@ -246,7 +271,7 @@ export default function PartnerTutorialsScreen() {
               activeOpacity={0.85}
               onPress={async () => {
                 await resetAllBarberTutorials();
-                setActiveTutorial(PARTNER_TUTORIALS[0]);
+                startBarberAppTour(FULL_BARBER_APP_TOUR);
               }}
               style={{
                 marginTop: 12,
@@ -263,8 +288,8 @@ export default function PartnerTutorialsScreen() {
               <Ionicons name="refresh-circle" size={18} color="#1C1E1B" />
               <Text style={{ fontSize: 12.5, fontWeight: "800", color: "#1C1E1B" }}>
                 {isFr
-                  ? "Recommencer Tous les Tutoriels (Étape 1)"
-                  : "Replay All Tutorials from Step 1"}
+                  ? "Lancer la Visite Complète (Tous les Boutons)"
+                  : "Start Full App Pointer Tour (All Buttons)"}
               </Text>
             </TouchableOpacity>
           </View>
@@ -276,12 +301,12 @@ export default function PartnerTutorialsScreen() {
         </Text>
 
         {/* List of Tutorial Cards */}
-        {PARTNER_TUTORIALS.map((cat, index) => {
+        {PARTNER_TUTORIALS.map((cat) => {
           return (
             <TouchableOpacity
               key={cat.key}
               activeOpacity={0.88}
-              onPress={() => setActiveTutorial(cat)}
+              onPress={() => startBarberAppTour(cat.tutorialData)}
               style={[
                 styles.card,
                 {

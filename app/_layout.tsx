@@ -33,6 +33,8 @@ import { useOTAUpdates } from "@/hooks/useOTAUpdates";
 import { BarberSuspensionModal } from "@/components/barber/BarberSuspensionModal";
 import { AccountActivationModal } from "@/components/barber/AccountActivationModal";
 import FloatingBottomBar from "@/components/navigation/FloatingBottomBar";
+import { GlobalBarberAppTour } from "@/components/barber/PageTutorialModal";
+import { FULL_BARBER_APP_TOUR } from "@/constants/barberTutorials";
 
 export const unstable_settings = {
   anchor: "index",
@@ -97,6 +99,7 @@ function RootNavigator() {
         <Stack.Screen name="Pages/manage-staff" options={{ headerShown: false }} />
         <Stack.Screen name="Pages/salon-management" options={{ headerShown: false }} />
         <Stack.Screen name="Pages/reviews" options={{ headerShown: false }} />
+        <Stack.Screen name="Pages/tutorials" options={{ headerShown: false }} />
         <Stack.Screen
           name="modal"
           options={{ presentation: "modal", title: "Modal" }}
@@ -104,6 +107,7 @@ function RootNavigator() {
       </Stack>
       <BarberSuspensionModal />
       <AccountActivationModal />
+      <GlobalBarberAppTour defaultTour={FULL_BARBER_APP_TOUR} />
       {showPageBottomBar && <FloatingBottomBar />}
       <StatusBar style={isDark ? "light" : "dark"} />
     </NavThemeProvider>
