@@ -1,5 +1,7 @@
 import { AppointmentCardSkeleton } from "@/components/ui/Skeleton";
 import { CustomModal } from "@/components/ui/CustomModal";
+import PageTutorialModal from "@/components/barber/PageTutorialModal";
+import { BOOKINGS_SCHEDULE_TUTORIAL } from "@/constants/barberTutorials";
 import { bookingService } from "@/services/bookingService";
 import { barberService } from "@/services/barberService";
 import { useTabBarVisibility } from "@/context/TabBarVisibilityContext";
@@ -79,6 +81,7 @@ export default function BarberBookingsScreen() {
 
   // Worst-Case Scenario Modals
   const [pinModalVisible, setPinModalVisible] = useState(false);
+  const [showTutorial, setShowTutorial] = useState(false);
   const [arrivalPinInput, setArrivalPinInput] = useState("");
   const [isBypassingPin, setIsBypassingPin] = useState(false);
   const [bypassReason, setBypassReason] = useState("");
@@ -607,6 +610,22 @@ export default function BarberBookingsScreen() {
           </View>
 
           <View style={styles.headerActions}>
+            <TouchableOpacity
+              activeOpacity={0.8}
+              accessibilityRole="button"
+              accessibilityLabel="Appointments Tutorial & Guide"
+              onPress={() => setShowTutorial(true)}
+              style={[
+                styles.iconActionBtn,
+                {
+                  backgroundColor: colors.card,
+                  borderColor: colors.brandBorder || colors.border,
+                },
+              ]}
+            >
+              <Ionicons name="help-circle-outline" size={19} color={colors.brand} />
+            </TouchableOpacity>
+
             <TouchableOpacity
               activeOpacity={0.8}
               onPress={onRefresh}
@@ -2230,6 +2249,16 @@ export default function BarberBookingsScreen() {
           </TouchableOpacity>
         </View>
       </CustomModal>
+
+      {/* Interactive Appointments & Schedule Guide Modal */}
+      <PageTutorialModal
+        visible={showTutorial}
+        screenKey="barber_bookings_schedule"
+        title={BOOKINGS_SCHEDULE_TUTORIAL.title}
+        subtitle={BOOKINGS_SCHEDULE_TUTORIAL.subtitle}
+        steps={BOOKINGS_SCHEDULE_TUTORIAL.steps}
+        onClose={() => setShowTutorial(false)}
+      />
     </SafeAreaView>
   );
 }

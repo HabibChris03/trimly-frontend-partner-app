@@ -193,32 +193,153 @@ export const BARBER_EARNINGS_TUTORIAL: {
   subtitle: string;
   steps: TutorialStep[];
 } = {
-  title: "Earnings & Payouts Guide",
-  subtitle: "Track your income and withdraw funds via Mobile Money",
+  title: "Earnings & Payouts Guide 💰",
+  subtitle: "Track every franc you earn and withdraw cash instantly!",
   steps: [
     {
-      title: "Gross Revenue Analytics",
-      badge: "Analytics",
+      title: "1. See How Much You Made",
+      badge: "Real-Time Cash",
       icon: "stats-chart-outline",
       description:
-        "Filter your cumulative gross revenue by Today, This Week, This Month, and All Time.",
-      tip: "Track your busiest days to optimize staff scheduling and chair availability.",
+        "Tap the buttons for Today, This Week, or This Month to see all the money you earned from giving great haircuts!",
+      tip: "Every time you finish cutting someone's hair, your total goes up automatically.",
     },
     {
-      title: "Available Balance",
-      badge: "Funds",
+      title: "2. Your Ready-to-Withdraw Balance",
+      badge: "Ready Money",
       icon: "wallet-outline",
       description:
-        "View your current withdrawal-ready balance in FCFA from confirmed client appointments.",
-      tip: "Balances update immediately upon completing client appointments.",
+        "This green number is real money waiting for you. It is 100% yours and ready to be sent to your phone wallet anytime.",
+      tip: "You don't have to wait for the end of the month to take out your money.",
     },
     {
-      title: "Mobile Money Withdrawals",
-      badge: "Instant Payouts",
+      title: "3. Cash Out to MTN or Orange Money",
+      badge: "Fast Payout",
       icon: "cash-outline",
       description:
-        "Tap 'Request Withdrawal' to transfer funds directly to your MTN Mobile Money, Orange Money, or Direct Bank Transfer account.",
-      tip: "Keep your MoMo or Orange Money phone number updated in your profile for swift processing.",
+        "Tap the big 'Request Withdrawal' button, choose MTN MoMo or Orange Money, and the money gets sent straight to your phone!",
+      tip: "Make sure your Mobile Money phone number matches your name.",
+    },
+  ],
+};
+
+export const BOOKINGS_SCHEDULE_TUTORIAL: {
+  title: string;
+  subtitle: string;
+  steps: TutorialStep[];
+} = {
+  title: "Appointments & Schedule Guide 📅",
+  subtitle: "Never miss a customer and manage your chairs like a boss!",
+  steps: [
+    {
+      title: "1. Pick Any Day on the Calendar",
+      badge: "Day Switcher",
+      icon: "calendar-outline",
+      description:
+        "Tap on any day at the top to see who is coming for a haircut today, tomorrow, or later this week.",
+      tip: "A bright dot under a date means you have customers booked on that day.",
+    },
+    {
+      title: "2. Check New Booking Requests",
+      badge: "Incoming Clients",
+      icon: "notifications-outline",
+      description:
+        "When a client books, you see their name, haircut, and time. Tap the green checkmark to accept or red cross to decline.",
+      tip: "If you turn Auto-Confirm ON, bookings are confirmed automatically so you don't even have to tap!",
+    },
+    {
+      title: "3. Start the Haircut with the Client Code",
+      badge: "Arrival Code",
+      icon: "cut-outline",
+      description:
+        "When the customer sits down in your chair, ask them for their 4-digit secret code and type it in. This lets Trimly know the haircut started!",
+      tip: "Using the code protects you and proves the customer arrived on time.",
+    },
+    {
+      title: "4. Finish Cut & Get Paid",
+      badge: "Complete & Earn",
+      icon: "checkmark-circle-outline",
+      description:
+        "Once you finish brushing them off and styling, tap 'Finish Appointment'. Your money is added to your wallet right away!",
+      tip: "Always smile and thank the customer so they leave you a 5-star review.",
+    },
+  ],
+};
+
+export const AVAILABILITY_TUTORIAL: {
+  title: string;
+  subtitle: string;
+  steps: TutorialStep[];
+} = {
+  title: "Work Hours & Days Off Guide ⏰",
+  subtitle: "Tell clients exactly when your shop is open so you never get booked when resting!",
+  steps: [
+    {
+      title: "1. Set When You Open & Close",
+      badge: "Shop Hours",
+      icon: "time-outline",
+      description:
+        "Choose what time your doors open in the morning and when you close at night for each day of the week.",
+      tip: "Customers can only pick appointment times that fall within your open hours.",
+    },
+    {
+      title: "2. Turn Days Off ON or OFF",
+      badge: "Rest Days",
+      icon: "sunny-outline",
+      description:
+        "Taking Sunday or Monday off? Simply switch the day toggle OFF. The app will block clients from booking on your rest days.",
+      tip: "Resting is important! Turn off days whenever you need a break.",
+    },
+    {
+      title: "3. Lunch & Break Times",
+      badge: "Quick Breaks",
+      icon: "cafe-outline",
+      description:
+        "Need an hour for lunch or prayers? Add break intervals so no one books during your meal or rest times.",
+      tip: "Your calendar automatically reserves your break slots so you can eat in peace.",
+    },
+    {
+      title: "4. Emergency 'Shop Closed' Switch",
+      badge: "Instant Pause",
+      icon: "power-outline",
+      description:
+        "If you have an emergency or rain blocks your salon, switch your shop status to 'Closed Today' with one tap.",
+      tip: "This prevents any new bookings while you handle your personal tasks.",
+    },
+  ],
+};
+
+export const PORTFOLIO_TUTORIAL: {
+  title: string;
+  subtitle: string;
+  steps: TutorialStep[];
+} = {
+  title: "Haircut Showcase & Photos 📸",
+  subtitle: "Show off your freshest cuts so new clients run to your shop!",
+  steps: [
+    {
+      title: "1. Snap Fresh Photos of Every Cut",
+      badge: "Camera & Gallery",
+      icon: "camera-outline",
+      description:
+        "After finishing a fire haircut, fade, or braids, ask your customer if you can take a quick picture from the side or back.",
+      tip: "Good lighting near a window or ring light makes your cuts look 10 times crisper!",
+    },
+    {
+      title: "2. Pick Which Service It Matches",
+      badge: "Tag Your Style",
+      icon: "pricetag-outline",
+      description:
+        "Tag the photo with the right cut: Fade, Waves, Knotless Braids, or Beard Trim so clients know what to order.",
+      tip: "Clients love tapping on a photo and hitting 'Book This Exact Look'.",
+    },
+    {
+      title: "3. Watch Your Bookings Multiply!",
+      badge: "More Customers",
+      icon: "sparkles-outline",
+      description:
+        "Barbers with 5 or more sharp photos in their portfolio get 3 times more bookings on the Trimly map!",
+      tip: "Update your portfolio weekly with your newest work to stay trending.",
     },
   ],
 };
