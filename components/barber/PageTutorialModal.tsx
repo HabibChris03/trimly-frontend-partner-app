@@ -146,18 +146,27 @@ export function PageTutorialModal({
   const rippleScale = useRef(new Animated.Value(0.6)).current;
   const rippleOpacity = useRef(new Animated.Value(0.85)).current;
 
-  const isControlled = controlledVisible !== undefined;
-  const isModalVisible = isControlled ? controlledVisible : internalVisible;
+  // Show modal if EITHER parent manually opened it (controlledVisible === true)
+  // OR autoTrigger opened it on first-time phone install (internalVisible === true)
+  const isModalVisible = Boolean(controlledVisible || internalVisible);
 
   useEffect(() => {
-    if (autoTrigger && !isControlled) {
-      isTutorialSeen(screenKey).then((seen) => {
-        if (!seen) {
-          setInternalVisible(true);
-        }
-      });
+    const isPhoneApp = Platform.OS === "ios" || Platform.OS === "android";
+    if (autoTrigger && isPhoneApp) {
+      let mounted = true;
+      const timer = setTimeout(() => {
+        isTutorialSeen(screenKey).then((seen) => {
+          if (mounted && !seen) {
+            setInternalVisible(true);
+          }
+        });
+      }, 450);
+      return () => {
+        mounted = false;
+        clearTimeout(timer);
+      };
     }
-  }, [screenKey, autoTrigger, isControlled]);
+  }, [screenKey, autoTrigger]);
 
   useEffect(() => {
     if (isModalVisible) {
@@ -218,9 +227,7 @@ export function PageTutorialModal({
 
   const handleClose = async () => {
     await markTutorialSeen(screenKey);
-    if (!isControlled) {
-      setInternalVisible(false);
-    }
+    setInternalVisible(false);
     onClose?.();
   };
 

@@ -355,6 +355,7 @@ export default function PartnerTutorialsScreen() {
       {activeTutorial && (
         <PageTutorialModal
           visible={!!activeTutorial}
+          autoTrigger={false}
           screenKey={activeTutorial.key}
           title={activeTutorial.tutorialData.title}
           subtitle={activeTutorial.tutorialData.subtitle}
