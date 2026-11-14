@@ -1505,6 +1505,29 @@ export default function BarberProfileSettingsScreen() {
             </View>
             <Ionicons name="chevron-forward" size={18} color={colors.secondaryText} />
           </TouchableOpacity>
+
+          <View style={[styles.divider, { backgroundColor: colors.border }]} />
+
+          <TouchableOpacity
+            activeOpacity={0.7}
+            onPress={() => router.push("/Pages/tutorials" as any)}
+            style={styles.menuRowItem}
+          >
+            <View style={[styles.menuIconCircle, { backgroundColor: colors.elevated }]}>
+              <Ionicons name="play-circle" size={17} color={colors.brand} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.menuItemTitle, { color: colors.primaryText }]}>
+                {language === "fr" ? "Revoir les Tutoriels de l'App" : "Replay App Tutorials"}
+              </Text>
+              <Text style={[styles.menuItemSub, { color: colors.secondaryText }]}>
+                {language === "fr"
+                  ? "Relancer les guides interactifs pas-à-pas à tout moment"
+                  : "Go over the interactive step-by-step guides anytime"}
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={colors.secondaryText} />
+          </TouchableOpacity>
         </View>
 
         {/* Section 4: Support & Operations */}

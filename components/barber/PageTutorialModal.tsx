@@ -59,6 +59,30 @@ async function markTutorialSeen(key: string): Promise<void> {
   } catch {}
 }
 
+const ALL_BARBER_TUTORIAL_KEYS = [
+  "barber_dashboard",
+  "barber_bookings_schedule",
+  "barber_earnings",
+  "manage_services",
+  "manage_staff",
+  "salon_management",
+  "active_barbers",
+  "partner_availability",
+  "partner_portfolio",
+];
+
+export async function resetAllBarberTutorials(): Promise<void> {
+  for (const key of ALL_BARBER_TUTORIAL_KEYS) {
+    try {
+      if (Platform.OS === "web") {
+        localStorage.removeItem(STORAGE_PREFIX + key);
+      } else {
+        await SecureStore.deleteItemAsync(STORAGE_PREFIX + key);
+      }
+    } catch {}
+  }
+}
+
 function inferGestureMeta(
   step: TutorialStep,
   isFr: boolean

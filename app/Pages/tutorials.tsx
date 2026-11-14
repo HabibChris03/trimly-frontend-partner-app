@@ -13,6 +13,7 @@ import useColors from "@/hooks/usecolor";
 import { useLanguage } from "@/context/LanguageContext";
 import PageTutorialModal, {
   TutorialStep,
+  resetAllBarberTutorials,
 } from "@/components/barber/PageTutorialModal";
 import {
   BARBER_DASHBOARD_TUTORIAL,
@@ -240,6 +241,32 @@ export default function PartnerTutorialsScreen() {
                 ? "Chaque guide est conçu pour être compris en 30 secondes. Cliquez sur n'importe quel module pour lancer une démonstration interactive pas-à-pas."
                 : "Every guide is crafted so anyone can master it in 30 seconds. Tap any feature card below to start an interactive visual walkthrough."}
             </Text>
+
+            <TouchableOpacity
+              activeOpacity={0.85}
+              onPress={async () => {
+                await resetAllBarberTutorials();
+                setActiveTutorial(PARTNER_TUTORIALS[0]);
+              }}
+              style={{
+                marginTop: 12,
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 7,
+                paddingVertical: 10,
+                paddingHorizontal: 14,
+                borderRadius: 12,
+                backgroundColor: colors.brand,
+              }}
+            >
+              <Ionicons name="refresh-circle" size={18} color="#1C1E1B" />
+              <Text style={{ fontSize: 12.5, fontWeight: "800", color: "#1C1E1B" }}>
+                {isFr
+                  ? "Recommencer Tous les Tutoriels (Étape 1)"
+                  : "Replay All Tutorials from Step 1"}
+              </Text>
+            </TouchableOpacity>
           </View>
         </View>
 
