@@ -85,10 +85,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setUser(null);
         setToken(null);
       }
-    } catch (e) {
-      setUser(null);
-      setToken(null);
-      await setAuthToken(null);
+    } catch (e: any) {
+      // Only clear stored token on explicit 401 Unauthorized (expired or revoked session)
+      // Never wipe credentials on network errors or transient server timeouts
+      const isAuthError = e?.status === 401 || String(e?.message || "").includes("401");
+      if (isAuthError) {
+        setUser(null);
+        setToken(null);
+        await setAuthToken(null);
+      } else {
+        // Network timeout / offline: keep user state and credentials intact
+        console.warn("Network error during session refresh; retaining local credentials.");
+      }
     } finally {
       setIsLoading(false);
     }
@@ -100,12 +108,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       logout();
     });
 
-    // WhatsApp-style active heartbeat check (every 15s while logged in)
+    // Active heartbeat check (every 60s while logged in to prevent server saturation)
     const heartbeatInterval = setInterval(() => {
       if (token) {
         authService.checkSession().catch(() => null);
       }
-    }, 15000);
+    }, 60000);
 
     // WhatsApp-style app focus / resume check (runs immediately when user opens/returns to app)
     const appStateSub = AppState.addEventListener("change", (nextState: AppStateStatus) => {
