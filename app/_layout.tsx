@@ -33,6 +33,7 @@ import { useOTAUpdates } from "@/hooks/useOTAUpdates";
 import { BarberSuspensionModal } from "@/components/barber/BarberSuspensionModal";
 import { AccountActivationModal } from "@/components/barber/AccountActivationModal";
 import FloatingBottomBar from "@/components/navigation/FloatingBottomBar";
+import DesktopWebShell, { useIsDesktopWeb } from "@/components/navigation/DesktopWebShell";
 
 export const unstable_settings = {
   anchor: "index",
@@ -76,9 +77,12 @@ function RootNavigator() {
     },
   };
 
+  const isDesktopWeb = useIsDesktopWeb();
+
   return (
     <NavThemeProvider value={isDark ? customDarkTheme : customLightTheme}>
-      <Stack screenOptions={{ headerShown: false }}>
+      <DesktopWebShell>
+        <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="index" options={{ headerShown: false }} />
         <Stack.Screen name="Pages/language-selection" options={{ headerShown: false }} />
         <Stack.Screen name="(auth)" options={{ headerShown: false }} />
@@ -101,10 +105,11 @@ function RootNavigator() {
           name="modal"
           options={{ presentation: "modal", title: "Modal" }}
         />
-      </Stack>
+        </Stack>
+      </DesktopWebShell>
       <BarberSuspensionModal />
       <AccountActivationModal />
-      {showPageBottomBar && <FloatingBottomBar />}
+      {showPageBottomBar && !isDesktopWeb && <FloatingBottomBar />}
       <StatusBar style={isDark ? "light" : "dark"} />
     </NavThemeProvider>
   );

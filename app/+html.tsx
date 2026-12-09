@@ -39,19 +39,28 @@ export default function Root({ children }: PropsWithChildren) {
           }
           #root {
             display: flex;
+            flex-direction: column;
             height: 100%;
             width: 100%;
-            max-width: 480px;
-            margin: 0 auto;
+            max-width: 100%;
+            margin: 0;
             position: relative;
             background-color: #171918;
-            box-shadow: 0 0 50px rgba(0, 0, 0, 0.7);
           }
-          @media (max-width: 500px) {
-            #root {
-              max-width: 100%;
-              box-shadow: none;
-            }
+          /* Clean subtle desktop scrollbars */
+          ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+          }
+          ::-webkit-scrollbar-track {
+            background: transparent;
+          }
+          ::-webkit-scrollbar-thumb {
+            background: rgba(166, 172, 165, 0.28);
+            border-radius: 999px;
+          }
+          ::-webkit-scrollbar-thumb:hover {
+            background: rgba(199, 243, 107, 0.55);
           }
         ` }} />
         {headNodes}
