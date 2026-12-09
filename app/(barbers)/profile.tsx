@@ -28,6 +28,8 @@ import { barberService } from "@/services/barberService";
 import { authService } from "@/services/authService";
 import { useSalonFloor } from "@/hooks/useSalonFloor";
 import { openWhatsApp, SUPPORT_WHATSAPP_NUMBER } from "@/utils/whatsapp";
+import { resetAllBarberTutorials, startBarberAppTour } from "@/components/barber/PageTutorialModal";
+import { FULL_BARBER_APP_TOUR } from "@/constants/barberTutorials";
 
 type DutyStatus = "active" | "on_break" | "off_duty";
 
@@ -1505,6 +1507,32 @@ export default function BarberProfileSettingsScreen() {
             </View>
             <Ionicons name="chevron-forward" size={18} color={colors.secondaryText} />
           </TouchableOpacity>
+
+          <View style={[styles.divider, { backgroundColor: colors.border }]} />
+
+          <TouchableOpacity
+            activeOpacity={0.7}
+            onPress={async () => {
+              await resetAllBarberTutorials();
+              startBarberAppTour(FULL_BARBER_APP_TOUR);
+            }}
+            style={styles.menuRowItem}
+          >
+            <View style={[styles.menuIconCircle, { backgroundColor: colors.elevated }]}>
+              <Ionicons name="play-circle" size={17} color={colors.brand} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.menuItemTitle, { color: colors.primaryText }]}>
+                {language === "fr" ? "Revoir les Tutoriels de l'App" : "Replay App Tutorials"}
+              </Text>
+              <Text style={[styles.menuItemSub, { color: colors.secondaryText }]}>
+                {language === "fr"
+                  ? "Relancer la visite guidée qui pointe sur chaque bouton"
+                  : "Restart the interactive pointer tour across all buttons & pages"}
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={colors.secondaryText} />
+          </TouchableOpacity>
         </View>
 
         {/* Section 4: Support & Operations */}
@@ -1536,6 +1564,27 @@ export default function BarberProfileSettingsScreen() {
               <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: "#22C55E" }} />
               <Ionicons name="chevron-forward" size={18} color={colors.secondaryText} />
             </View>
+          </TouchableOpacity>
+
+          <View style={[styles.divider, { backgroundColor: colors.border }]} />
+
+          <TouchableOpacity
+            activeOpacity={0.7}
+            onPress={() => router.push("/Pages/tutorials" as any)}
+            style={styles.menuRowItem}
+          >
+            <View style={[styles.menuIconCircle, { backgroundColor: colors.elevated }]}>
+              <Ionicons name="school" size={17} color={colors.brand} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.menuItemTitle, { color: colors.primaryText }]}>
+                {language === "fr" ? "Tutoriels & Playbook Partenaire" : "Interactive Tutorials & Playbook"}
+              </Text>
+              <Text style={[styles.menuItemSub, { color: colors.secondaryText }]}>
+                {language === "fr" ? "Guides illustrés faciles pour toutes les fonctions de gestion" : "Kid-simple visual guides for all barber operations"}
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={colors.secondaryText} />
           </TouchableOpacity>
 
           <View style={[styles.divider, { backgroundColor: colors.border }]} />

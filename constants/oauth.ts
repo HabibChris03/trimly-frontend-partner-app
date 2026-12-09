@@ -3,11 +3,11 @@ import { Platform } from "react-native";
 /**
  * Google OAuth Configuration for Trimly Partner App
  * Project: trimly237 (655457325785)
- * iOS Bundle: com.trimly.partner
- * Android Package: com.trimly.partner
+ * iOS Bundle: com.trimly237.partner
+ * Android Package: com.trimly237.partner
  */
 export const GOOGLE_OAUTH_CONFIG = {
-  // iOS Client ID for com.trimly.partner
+  // iOS Client ID for com.trimly237.partner
   iosClientId: "655457325785-piuqg1q6jmrqi6crocohcj8g1kc8tvvn.apps.googleusercontent.com",
 
   // Android & Web Client ID for trimly237

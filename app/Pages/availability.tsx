@@ -2,6 +2,8 @@ import { availabilityService } from "@/services/availabilityService";
 import { barberService } from "@/services/barberService";
 import { useAuth } from "@/context/AuthContext";
 import { CustomModal } from "@/components/ui/CustomModal";
+import PageTutorialModal from "@/components/barber/PageTutorialModal";
+import { AVAILABILITY_TUTORIAL } from "@/constants/barberTutorials";
 import { useToast } from "@/context/ToastContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
@@ -1217,6 +1219,14 @@ export default function BarberAvailabilityScreen() {
           />
         </View>
       </CustomModal>
+
+      {/* First-Time Phone Availability Tutorial Modal */}
+      <PageTutorialModal
+        screenKey="partner_availability"
+        title={AVAILABILITY_TUTORIAL.title}
+        subtitle={AVAILABILITY_TUTORIAL.subtitle}
+        steps={AVAILABILITY_TUTORIAL.steps}
+      />
     </SafeAreaView>
   );
 }

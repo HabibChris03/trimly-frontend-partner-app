@@ -2,6 +2,8 @@ import * as ImagePicker from "expo-image-picker";
 import { FontFamily } from "@/constants/theme";
 import { barberService } from "@/services/barberService";
 import { CustomModal } from "@/components/ui/CustomModal";
+import PageTutorialModal from "@/components/barber/PageTutorialModal";
+import { PORTFOLIO_TUTORIAL } from "@/constants/barberTutorials";
 import ImageViewerModal from "@/components/ui/ImageViewerModal";
 import TrimlyLogoLoader from "@/components/ui/TrimlyLogoLoader";
 import { useAuth } from "@/context/AuthContext";
@@ -1269,6 +1271,14 @@ export default function BarberPortfolioScreen() {
           </View>
         </View>
       </Modal>
+
+      {/* First-Time Phone Portfolio Tutorial Modal */}
+      <PageTutorialModal
+        screenKey="partner_portfolio"
+        title={PORTFOLIO_TUTORIAL.title}
+        subtitle={PORTFOLIO_TUTORIAL.subtitle}
+        steps={PORTFOLIO_TUTORIAL.steps}
+      />
     </SafeAreaView>
   );
 }

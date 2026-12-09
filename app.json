@@ -19,7 +19,7 @@
     "userInterfaceStyle": "dark",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.trimly.partner",
+      "bundleIdentifier": "com.trimly237.partner",
       "infoPlist": {
         "NSCameraUsageDescription": "Trimly needs camera access to let you capture and upload profile logos and portfolio photos.",
         "NSPhotoLibraryUsageDescription": "Trimly needs access to your photo library to select pictures for your profile and portfolio."
@@ -29,7 +29,7 @@
       }
     },
     "android": {
-      "package": "com.trimly.partner",
+      "package": "com.trimly237.partner",
       "adaptiveIcon": {
         "backgroundColor": "#171918",
         "foregroundImage": "./assets/images/logo.png"

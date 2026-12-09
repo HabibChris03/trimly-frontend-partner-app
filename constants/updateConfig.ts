@@ -7,7 +7,7 @@
  * 1. GOOGLE PLAY STORE LINK:
  *    When you upload the Trimly Partner app to the Google Play Store, paste your
  *    public Play Store link into PLAY_STORE_URL below:
- *    e.g. PLAY_STORE_URL: "https://play.google.com/store/apps/details?id=com.trimly.partner"
+ *    e.g. PLAY_STORE_URL: "https://play.google.com/store/apps/details?id=com.trimly237.partner"
  *    While empty (""), the app automatically redirects users to the official
  *    website download page and direct APK download option.
  * 
