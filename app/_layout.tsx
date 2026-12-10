@@ -33,8 +33,12 @@ import { useOTAUpdates } from "@/hooks/useOTAUpdates";
 import { BarberSuspensionModal } from "@/components/barber/BarberSuspensionModal";
 import { AccountActivationModal } from "@/components/barber/AccountActivationModal";
 import FloatingBottomBar from "@/components/navigation/FloatingBottomBar";
+<<<<<<< HEAD
+import DesktopWebShell, { useIsDesktopWeb } from "@/components/navigation/DesktopWebShell";
+=======
 import { GlobalBarberAppTour } from "@/components/barber/PageTutorialModal";
 import { FULL_BARBER_APP_TOUR } from "@/constants/barberTutorials";
+>>>>>>> 84651bb040512f50b90fc531261b3134e6468f6a
 
 export const unstable_settings = {
   anchor: "index",
@@ -78,9 +82,12 @@ function RootNavigator() {
     },
   };
 
+  const isDesktopWeb = useIsDesktopWeb();
+
   return (
     <NavThemeProvider value={isDark ? customDarkTheme : customLightTheme}>
-      <Stack screenOptions={{ headerShown: false }}>
+      <DesktopWebShell>
+        <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="index" options={{ headerShown: false }} />
         <Stack.Screen name="Pages/language-selection" options={{ headerShown: false }} />
         <Stack.Screen name="(auth)" options={{ headerShown: false }} />
@@ -104,11 +111,12 @@ function RootNavigator() {
           name="modal"
           options={{ presentation: "modal", title: "Modal" }}
         />
-      </Stack>
+        </Stack>
+      </DesktopWebShell>
       <BarberSuspensionModal />
       <AccountActivationModal />
       <GlobalBarberAppTour defaultTour={FULL_BARBER_APP_TOUR} />
-      {showPageBottomBar && <FloatingBottomBar />}
+      {showPageBottomBar && !isDesktopWeb && <FloatingBottomBar />}
       <StatusBar style={isDark ? "light" : "dark"} />
     </NavThemeProvider>
   );

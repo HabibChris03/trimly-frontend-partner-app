@@ -7,6 +7,7 @@ import { useRouter } from "expo-router";
 import { useTabBarVisibility } from "@/context/TabBarVisibilityContext";
 import useColors from "@/hooks/usecolor";
 import { useLanguage } from "@/context/LanguageContext";
+import { useIsDesktopWeb } from "@/components/navigation/DesktopWebShell";
 
 interface AnimatedTabBarProps {
   state: any;
@@ -36,6 +37,12 @@ export default function AnimatedTabBar({
   const { tabBarTranslateY, isTabBarVisible, showTabBar } =
     useTabBarVisibility();
   const { isSoloBarber, shortEarnings, formattedEarnings } = useSoloBarberEarnings();
+  const isDesktopWeb = useIsDesktopWeb();
+
+  // Desktop web uses the left DesktopWebShell sidebar instead of a phone bottom bar
+  if (isDesktopWeb) {
+    return null;
+  }
 
   // If explicitly marked stagnant or within sub-barber route set
   const isSubBarberRoutes = state.routes?.some(
