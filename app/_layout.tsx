@@ -33,12 +33,9 @@ import { useOTAUpdates } from "@/hooks/useOTAUpdates";
 import { BarberSuspensionModal } from "@/components/barber/BarberSuspensionModal";
 import { AccountActivationModal } from "@/components/barber/AccountActivationModal";
 import FloatingBottomBar from "@/components/navigation/FloatingBottomBar";
-<<<<<<< HEAD
 import DesktopWebShell, { useIsDesktopWeb } from "@/components/navigation/DesktopWebShell";
-=======
 import { GlobalBarberAppTour } from "@/components/barber/PageTutorialModal";
 import { FULL_BARBER_APP_TOUR } from "@/constants/barberTutorials";
->>>>>>> 84651bb040512f50b90fc531261b3134e6468f6a
 
 export const unstable_settings = {
   anchor: "index",
