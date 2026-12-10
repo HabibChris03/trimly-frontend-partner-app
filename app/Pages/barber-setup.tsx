@@ -4,6 +4,11 @@ import { availabilityService } from "@/services/availabilityService";
 import { barberService } from "@/services/barberService";
 import { useToast } from "@/context/ToastContext";
 import useColors from "@/hooks/usecolor";
+import {
+  SERVICE_CATALOG,
+  ServiceGender,
+  ServiceTrack,
+} from "@/constants/serviceCatalog";
 import { SelectOrAddInput } from "@/components/ui/SelectOrAddInput";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
@@ -61,51 +66,6 @@ const KNOWN_TAGLINES = [
   "Kids Haircut & Gentle Styling",
 ];
 
-const SALON_SERVICE_CATALOG = [
-  "Signature Skin Fade",
-  "Low / Mid / Drop Fade",
-  "Taper Fade & Lineup",
-  "Classic Scissor Cut",
-  "Buzz Cut & Edge-Up",
-  "Beard + Haircut Combo",
-  "Afro Shape-Up & Sponge Curls",
-  "360 Waves Cut & Brush",
-  "Beard Sculpt & Razor Edge",
-  "Luxury Hot Towel Shave",
-  "Full Straight Razor Shave",
-  "Women's Pixie / Bob Cut & Styling",
-  "Women's Layered Haircut & Blowout",
-  "Wash, Cut & Blow-Dry",
-  "Box Braids",
-  "Knotless Braids (Small / Med / Large)",
-  "Boho / Goddess Knotless Braids",
-  "Cornrows & Stitch Braids (Men & Women)",
-  "Feed-in / Fulani / Lemonade Braids",
-  "Ghana Weaving / French Curls",
-  "Senegalese / Passion / Marley Twists",
-  "Faux Locs / Butterfly / Soft Locs",
-  "Crochet Braids & Latch Hook",
-  "Dreadlocks Starter & Retwist",
-  "Sisterlocks Install & Retightening",
-  "Lace Frontal / Closure Wig Install",
-  "Glueless Wig Install & Custom Wig Making",
-  "Sew-In Weave & Quick Weave",
-  "Sleek Frontal Ponytail & Bridal Updo",
-  "Tape-In & Microlink Extensions",
-  "Classic Silk Press & Deep Condition",
-  "Relaxer Touch-Up & Curly Perm",
-  "Wash & Go / Twist-Out / Bantu Knots",
-  "Full Hair Bleach / Blonde / Highlights",
-  "Keratin Smoothing & Protein Treatment",
-  "Hot Oil & Scalp Detox Therapy",
-  "Manicure & Spa Pedicure",
-  "Acrylic & Gel / BIAB Nails",
-  "Soft Glam / Full Glam / Bridal Makeup",
-  "Eyelash Extensions & Brow Lamination",
-  "Deep Cleansing Facial & Waxing",
-  "Kids' Boy Haircut & Girl Braids",
-];
-
 import BarberLocationPickerModal from "@/components/map/BarberLocationPickerModal";
 
 const TIME_OPTIONS = [
@@ -147,6 +107,8 @@ export default function BarberSetupScreen() {
   ]);
 
   const [catalogPickerValue, setCatalogPickerValue] = useState("");
+  const [setupGender, setSetupGender] = useState<ServiceGender>("men");
+  const [setupTrack, setSetupTrack] = useState<ServiceTrack>("hair_style");
 
   // Step 3: Working Hours (Interactive Start & End Times)
   const [schedule, setSchedule] = useState<DaySchedule[]>([
@@ -501,9 +463,101 @@ export default function BarberSetupScreen() {
             </Text>
             <Text style={[styles.stepSubtitle, { color: colors.secondarytext }]}>{language === "fr" ? "Sélectionnez les prestations proposées et définissez vos tarifs." : "Select what your salon/barbershop offers and define your custom rates."}</Text>
 
-            {/* Dropdown Catalog Selector */}
+            {/* MEN / WOMEN -> Hair Style / Beauty Treatment Selector */}
+            <View style={{ flexDirection: "row", gap: 8, marginBottom: 8 }}>
+              {(
+                [
+                  { key: "men", label: language === "fr" ? "HOMMES" : "MEN", icon: "man-outline" },
+                  { key: "women", label: language === "fr" ? "FEMMES" : "WOMEN", icon: "woman-outline" },
+                ] as const
+              ).map((g) => {
+                const active = setupGender === g.key;
+                return (
+                  <TouchableOpacity
+                    key={g.key}
+                    activeOpacity={0.8}
+                    onPress={() => setSetupGender(g.key)}
+                    style={{
+                      flex: 1,
+                      flexDirection: "row",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      height: 40,
+                      borderRadius: 12,
+                      borderWidth: 1,
+                      gap: 6,
+                      backgroundColor: active ? colors.primary : colors.surface,
+                      borderColor: active ? colors.primary : colors.surfacevariant,
+                    }}
+                  >
+                    <Ionicons
+                      name={g.icon}
+                      size={16}
+                      color={active ? "#1C1E1B" : colors.secondarytext}
+                    />
+                    <Text
+                      style={{
+                        fontSize: 13,
+                        fontWeight: "800",
+                        letterSpacing: 0.6,
+                        color: active ? "#1C1E1B" : colors.primarytext,
+                      }}
+                    >
+                      {g.label}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+
+            <View style={{ flexDirection: "row", gap: 8, marginBottom: 12 }}>
+              {(
+                [
+                  { key: "hair_style", label: language === "fr" ? "Coiffure" : "Hair Style", icon: "cut-outline" },
+                  { key: "beauty_treatment", label: language === "fr" ? "Soin Beauté" : "Beauty Treatment", icon: "sparkles-outline" },
+                ] as const
+              ).map((tr) => {
+                const active = setupTrack === tr.key;
+                return (
+                  <TouchableOpacity
+                    key={tr.key}
+                    activeOpacity={0.8}
+                    onPress={() => setSetupTrack(tr.key)}
+                    style={{
+                      flex: 1,
+                      flexDirection: "row",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      height: 36,
+                      borderRadius: 10,
+                      borderWidth: 1,
+                      gap: 5,
+                      backgroundColor: active ? "rgba(138, 158, 131, 0.16)" : colors.surface,
+                      borderColor: active ? colors.primary : colors.surfacevariant,
+                    }}
+                  >
+                    <Ionicons
+                      name={tr.icon}
+                      size={14}
+                      color={active ? colors.primary : colors.secondarytext}
+                    />
+                    <Text
+                      style={{
+                        fontSize: 12.5,
+                        fontWeight: active ? "700" : "500",
+                        color: active ? colors.primary : colors.secondarytext,
+                      }}
+                    >
+                      {tr.label}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+
+            {/* Dropdown Catalog Selector (always keeps custom input bar unrestricted) */}
             <SelectOrAddInput
-              label="Add Service to Salon Menu"
+              label={language === "fr" ? "Ajouter une prestation au menu" : "Add Service to Salon Menu"}
               placeholder={t("barberSetup.pickServicePlaceholder") || "Pick a service or type a custom one..."}
               value={catalogPickerValue}
               onChangeValue={(val) => {
@@ -515,10 +569,10 @@ export default function BarberSetupScreen() {
                 }
                 setCatalogPickerValue("");
               }}
-              options={SALON_SERVICE_CATALOG}
+              options={SERVICE_CATALOG[setupGender][setupTrack].map((entry) => entry.name)}
               iconName="add-circle-outline"
               allowCustom={true}
-              customPlaceholder="e.g. Beard Hot Oil Spa Treatment"
+              customPlaceholder="e.g. Beard Hot Oil Spa Treatment, Didi..."
             />
 
             <Text

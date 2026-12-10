@@ -343,7 +343,7 @@ export default function BarberMapView({
           customMapStyle={isDark ? DARK_MAP_STYLE : LIGHT_MAP_STYLE}
           style={styles.map}
           initialRegion={DEFAULT_MAP_REGION}
-          showsUserLocation
+          showsUserLocation={false}
           showsMyLocationButton={false}
           showsCompass={false}
         >

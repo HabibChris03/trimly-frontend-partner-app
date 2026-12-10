@@ -27,18 +27,14 @@ import { ToastProvider } from "@/context/ToastContext";
 import { NotificationProvider } from "@/context/NotificationContext";
 import { ThemeProvider as AppThemeProvider, useTheme } from "@/context/ThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
-import { LocationProvider } from "@/context/LocationContext";
 import { usePushNotifications } from "@/hooks/usePushNotifications";
 import { useOTAUpdates } from "@/hooks/useOTAUpdates";
 import { BarberSuspensionModal } from "@/components/barber/BarberSuspensionModal";
 import { AccountActivationModal } from "@/components/barber/AccountActivationModal";
 import FloatingBottomBar from "@/components/navigation/FloatingBottomBar";
-<<<<<<< HEAD
 import DesktopWebShell, { useIsDesktopWeb } from "@/components/navigation/DesktopWebShell";
-=======
 import { GlobalBarberAppTour } from "@/components/barber/PageTutorialModal";
 import { FULL_BARBER_APP_TOUR } from "@/constants/barberTutorials";
->>>>>>> 84651bb040512f50b90fc531261b3134e6468f6a
 
 export const unstable_settings = {
   anchor: "index",
@@ -175,17 +171,15 @@ export default function RootLayout() {
       <GestureHandlerRootView style={{ flex: 1 }}>
         <AppThemeProvider>
           <LanguageProvider>
-            <LocationProvider>
-              <AuthProvider>
-                <ToastProvider>
-                  <NotificationProvider>
-                    <TabBarVisibilityProvider>
-                      <RootNavigator />
-                    </TabBarVisibilityProvider>
-                  </NotificationProvider>
-                </ToastProvider>
-              </AuthProvider>
-            </LocationProvider>
+            <AuthProvider>
+              <ToastProvider>
+                <NotificationProvider>
+                  <TabBarVisibilityProvider>
+                    <RootNavigator />
+                  </TabBarVisibilityProvider>
+                </NotificationProvider>
+              </ToastProvider>
+            </AuthProvider>
           </LanguageProvider>
         </AppThemeProvider>
       </GestureHandlerRootView>

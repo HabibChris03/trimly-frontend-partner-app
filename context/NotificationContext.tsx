@@ -63,7 +63,16 @@ export function normalizePartnerRoute(rawRoute?: string | null, type?: string | 
   }
 
   if (route.includes("accept-salon-invite")) {
+    return route;
+  }
+  if (route.includes("salon-management")) {
+    return "/Pages/salon-management";
+  }
+  if (route.includes("salon-invites")) {
     return "/Pages/notifications";
+  }
+  if (route.includes("activate-account")) {
+    return "/(barbers)/profile";
   }
   if (route.includes("review")) {
     return "/Pages/reviews";

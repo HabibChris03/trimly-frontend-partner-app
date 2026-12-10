@@ -28,6 +28,7 @@ import { barberService } from "@/services/barberService";
 import { authService } from "@/services/authService";
 import { useSalonFloor } from "@/hooks/useSalonFloor";
 import { openWhatsApp, SUPPORT_WHATSAPP_NUMBER } from "@/utils/whatsapp";
+import { SubscriptionCreditsCard } from "@/components/barber/SubscriptionCreditsCard";
 import { resetAllBarberTutorials, startBarberAppTour } from "@/components/barber/PageTutorialModal";
 import { FULL_BARBER_APP_TOUR } from "@/constants/barberTutorials";
 
@@ -66,6 +67,47 @@ export default function BarberProfileSettingsScreen() {
   const [languageModalVisible, setLanguageModalVisible] = useState(false);
   const [updateModalVisible, setUpdateModalVisible] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+
+  // Direct client calling phone line state
+  const [callingPhone, setCallingPhone] = useState(user?.phone || "");
+  const [isSavingPhone, setIsSavingPhone] = useState(false);
+
+  useEffect(() => {
+    if (user?.phone !== undefined && user?.phone !== null) {
+      setCallingPhone(user.phone);
+    }
+  }, [user?.phone]);
+
+  const handleSaveCallingPhone = async () => {
+    const trimmed = callingPhone.trim();
+    setIsSavingPhone(true);
+    try {
+      await barberService.updateProfileDetails({
+        phone: trimmed,
+      });
+      if (updateUser) {
+        updateUser({ phone: trimmed });
+      }
+      if (refreshUser) {
+        await refreshUser().catch(() => null);
+      }
+      showToast(
+        trimmed
+          ? (language === "fr"
+              ? "Ligne d'appel client enregistrée. Les clients peuvent désormais vous appeler directement."
+              : "Client calling line saved. Clients can now call you directly via your profile.")
+          : (language === "fr" ? "Ligne d'appel effacée." : "Calling line cleared."),
+        "success"
+      );
+    } catch (err: any) {
+      showToast(
+        err?.message || (language === "fr" ? "Échec de mise à jour du numéro." : "Failed to update phone number."),
+        "error"
+      );
+    } finally {
+      setIsSavingPhone(false);
+    }
+  };
 
   // Salon ID affiliation state
   const [salonIdInput, setSalonIdInput] = useState("");
@@ -758,6 +800,82 @@ export default function BarberProfileSettingsScreen() {
           </View>
         </View>
 
+        {/* Direct Client Calling Line Quick Card */}
+        <Text style={[styles.groupSectionHeader, { color: colors.secondaryText }]}>
+          {language === "fr" ? "LIGNE D'APPEL DIRECT CLIENT" : "DIRECT CLIENT CALLING LINE"}
+        </Text>
+        <View
+          style={[
+            styles.sectionCard,
+            { backgroundColor: colors.card, borderColor: colors.border },
+          ]}
+        >
+          <View style={styles.phoneInputRow}>
+            <View
+              style={[
+                styles.phoneInputContainer,
+                { backgroundColor: colors.background, borderColor: colors.border },
+              ]}
+            >
+              <Ionicons
+                name="call-outline"
+                size={17}
+                color={colors.secondaryText}
+                style={{ marginLeft: 12, marginRight: 8 }}
+              />
+              <TextInput
+                style={[styles.phoneTextInput, { color: colors.primaryText }]}
+                placeholder="+237 6XX XXX XXX"
+                placeholderTextColor={colors.inputPlaceholder}
+                value={callingPhone}
+                onChangeText={setCallingPhone}
+                keyboardType="phone-pad"
+              />
+            </View>
+
+            <TouchableOpacity
+              activeOpacity={0.85}
+              disabled={isSavingPhone}
+              onPress={handleSaveCallingPhone}
+              style={[
+                styles.savePhoneBtn,
+                { backgroundColor: colors.brand },
+              ]}
+            >
+              {isSavingPhone ? (
+                <ActivityIndicator size="small" color={colors.onBrand} />
+              ) : (
+                <>
+                  <Ionicons name="checkmark" size={16} color={colors.onBrand} style={{ marginRight: 4 }} />
+                  <Text style={[styles.savePhoneBtnText, { color: colors.onBrand }]}>
+                    {language === "fr" ? "Enregistrer" : "Save"}
+                  </Text>
+                </>
+              )}
+            </TouchableOpacity>
+          </View>
+
+          {callingPhone.trim() ? (
+            <View style={styles.statusActiveRow}>
+              <Ionicons name="checkmark-circle" size={14} color="#10B981" />
+              <Text style={[styles.statusActiveText, { color: "#10B981" }]}>
+                {language === "fr"
+                  ? "Prêt pour les appels clients • Bouton d'appel actif sur votre profil"
+                  : "Ready for client calls • Call icon active on your profile"}
+              </Text>
+            </View>
+          ) : (
+            <View style={styles.statusActiveRow}>
+              <Ionicons name="alert-circle-outline" size={14} color="#F59E0B" />
+              <Text style={[styles.statusActiveText, { color: "#F59E0B" }]}>
+                {language === "fr"
+                  ? "Aucun numéro défini. Entrez votre numéro pour que les clients puissent vous joindre."
+                  : "No number set yet. Enter your phone number so clients can reach you."}
+              </Text>
+            </View>
+          )}
+        </View>
+
         {/* Section: Salon Affiliation / Salon ID Field */}
         <Text style={[styles.groupSectionHeader, { color: colors.secondaryText }]}>
           {isSalonManager
@@ -1407,6 +1525,9 @@ export default function BarberProfileSettingsScreen() {
             <Ionicons name="chevron-forward" size={18} color={colors.secondaryText} />
           </TouchableOpacity>
         </View>
+
+        {/* Partner Booking Credits, 14-Day Grace Period & Payout Network */}
+        <SubscriptionCreditsCard />
 
         {/* Section 3: Account Security & Preferences */}
         <Text style={[styles.groupSectionHeader, { color: colors.secondaryText }]}>
@@ -2895,5 +3016,46 @@ const styles = StyleSheet.create({
     color: "#F59E0B",
     fontSize: 11,
     fontWeight: "700",
+  },
+  phoneInputRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 8,
+  },
+  phoneInputContainer: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    height: 44,
+    borderRadius: 10,
+    borderWidth: 1,
+    marginRight: 8,
+  },
+  phoneTextInput: {
+    flex: 1,
+    height: "100%",
+    fontSize: 14,
+    paddingRight: 12,
+  },
+  savePhoneBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    height: 44,
+    paddingHorizontal: 16,
+    borderRadius: 10,
+  },
+  savePhoneBtnText: {
+    fontSize: 14,
+    fontWeight: "700",
+  },
+  statusActiveRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 4,
+  },
+  statusActiveText: {
+    fontSize: 12,
+    marginLeft: 6,
   },
 });

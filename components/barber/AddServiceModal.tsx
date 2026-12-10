@@ -18,6 +18,11 @@ import * as ImagePicker from "expo-image-picker";
 import useColors from "@/hooks/usecolor";
 import { useLanguage } from "@/context/LanguageContext";
 import { useToast } from "@/context/ToastContext";
+import {
+  SERVICE_CATALOG,
+  ServiceGender,
+  ServiceTrack,
+} from "@/constants/serviceCatalog";
 import { barberService, BarberServiceItem } from "@/services/barberService";
 
 export interface AddServiceModalProps {
@@ -163,6 +168,9 @@ export function AddServiceModal({
 
   // Dropdown State
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [catalogGender, setCatalogGender] = useState<ServiceGender>("men");
+  const [catalogTrack, setCatalogTrack] = useState<ServiceTrack>("hair_style");
+  const [catalogSearch, setCatalogSearch] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Load custom categories registered by barber
@@ -748,7 +756,7 @@ export function AddServiceModal({
               />
             </TouchableOpacity>
 
-            {/* Dropdown Menu List */}
+            {/* Dropdown Menu List (MEN / WOMEN -> Hair Style / Beauty Treatment + Search) */}
             {dropdownOpen && (
               <View
                 style={[
@@ -756,56 +764,165 @@ export function AddServiceModal({
                   {
                     backgroundColor: colors.background,
                     borderColor: colors.surfacevariant,
+                    padding: 10,
                   },
                 ]}
               >
+                <View style={{ flexDirection: "row", gap: 6, marginBottom: 6 }}>
+                  {(
+                    [
+                      { key: "men", label: language === "fr" ? "HOMMES" : "MEN" },
+                      { key: "women", label: language === "fr" ? "FEMMES" : "WOMEN" },
+                    ] as const
+                  ).map((g) => {
+                    const active = catalogGender === g.key;
+                    return (
+                      <TouchableOpacity
+                        key={g.key}
+                        activeOpacity={0.8}
+                        onPress={() => setCatalogGender(g.key)}
+                        style={{
+                          flex: 1,
+                          height: 32,
+                          borderRadius: 8,
+                          borderWidth: 1,
+                          alignItems: "center",
+                          justifyContent: "center",
+                          backgroundColor: active ? colors.primary : colors.surface,
+                          borderColor: active ? colors.primary : colors.surfacevariant,
+                        }}
+                      >
+                        <Text
+                          style={{
+                            fontSize: 12,
+                            fontWeight: "800",
+                            color: active ? "#1C1E1B" : colors.primarytext,
+                          }}
+                        >
+                          {g.label}
+                        </Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+
+                <View style={{ flexDirection: "row", gap: 6, marginBottom: 8 }}>
+                  {(
+                    [
+                      { key: "hair_style", label: language === "fr" ? "Coiffure" : "Hair Style" },
+                      { key: "beauty_treatment", label: language === "fr" ? "Soin Beauté" : "Beauty Treatment" },
+                    ] as const
+                  ).map((tr) => {
+                    const active = catalogTrack === tr.key;
+                    return (
+                      <TouchableOpacity
+                        key={tr.key}
+                        activeOpacity={0.8}
+                        onPress={() => setCatalogTrack(tr.key)}
+                        style={{
+                          flex: 1,
+                          height: 30,
+                          borderRadius: 8,
+                          borderWidth: 1,
+                          alignItems: "center",
+                          justifyContent: "center",
+                          backgroundColor: active ? "rgba(138, 158, 131, 0.16)" : colors.surface,
+                          borderColor: active ? colors.primary : colors.surfacevariant,
+                        }}
+                      >
+                        <Text
+                          style={{
+                            fontSize: 11.5,
+                            fontWeight: active ? "700" : "500",
+                            color: active ? colors.primary : colors.secondarytext,
+                          }}
+                        >
+                          {tr.label}
+                        </Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+
+                <TextInput
+                  style={{
+                    height: 36,
+                    borderRadius: 8,
+                    borderWidth: 1,
+                    borderColor: colors.surfacevariant,
+                    backgroundColor: colors.surface,
+                    color: colors.primarytext,
+                    paddingHorizontal: 10,
+                    fontSize: 13,
+                    marginBottom: 6,
+                  }}
+                  placeholder={language === "fr" ? "Rechercher..." : "Search style or treatment..."}
+                  placeholderTextColor={colors.inputPlaceholder}
+                  value={catalogSearch}
+                  onChangeText={setCatalogSearch}
+                />
+
                 <ScrollView
                   style={{ maxHeight: 200 }}
                   nestedScrollEnabled={true}
                   keyboardShouldPersistTaps="handled"
                 >
-                  {(KNOWN_SERVICES_BY_CATEGORY[serviceCategory] || []).map(
-                    (known) => {
-                      const isKnownSelected = serviceName === known;
-                      return (
-                        <TouchableOpacity
-                          key={known}
-                          activeOpacity={0.7}
-                          onPress={() => {
-                            setServiceName(known);
-                            setDropdownOpen(false);
-                          }}
+                  {(catalogSearch.trim()
+                    ? [
+                        ...SERVICE_CATALOG.men.hair_style,
+                        ...SERVICE_CATALOG.men.beauty_treatment,
+                        ...SERVICE_CATALOG.women.hair_style,
+                        ...SERVICE_CATALOG.women.beauty_treatment,
+                      ].filter(
+                        (entry, index, arr) =>
+                          entry.name.toLowerCase().includes(catalogSearch.trim().toLowerCase()) &&
+                          arr.findIndex((x) => x.name === entry.name) === index
+                      )
+                    : SERVICE_CATALOG[catalogGender][catalogTrack]
+                  ).map((entry) => {
+                    const isKnownSelected = serviceName === entry.name;
+                    return (
+                      <TouchableOpacity
+                        key={entry.name}
+                        activeOpacity={0.7}
+                        onPress={() => {
+                          setServiceName(entry.name);
+                          setServiceCategory(entry.backendCategory);
+                          if (!isExtra && entry.defaultDuration) {
+                            setServiceDuration(entry.defaultDuration);
+                          }
+                          setDropdownOpen(false);
+                        }}
+                        style={[
+                          styles.dropdownItem,
+                          isKnownSelected && {
+                            backgroundColor: "rgba(138, 158, 131, 0.15)",
+                          },
+                        ]}
+                      >
+                        <Text
                           style={[
-                            styles.dropdownItem,
-                            isKnownSelected && {
-                              backgroundColor: "rgba(138, 158, 131, 0.15)",
+                            styles.dropdownItemText,
+                            {
+                              color: isKnownSelected
+                                ? colors.primary
+                                : colors.primarytext,
+                              fontWeight: isKnownSelected ? "700" : "500",
                             },
                           ]}
                         >
-                          <Text
-                            style={[
-                              styles.dropdownItemText,
-                              {
-                                color: isKnownSelected
-                                  ? colors.primary
-                                  : colors.primarytext,
-                                fontWeight: isKnownSelected ? "700" : "500",
-                              },
-                            ]}
-                          >
-                            {known}
-                          </Text>
-                          {isKnownSelected && (
-                            <Ionicons
-                              name="checkmark"
-                              size={16}
-                              color={colors.primary}
-                            />
-                          )}
-                        </TouchableOpacity>
-                      );
-                    }
-                  )}
+                          {entry.name}
+                        </Text>
+                        {isKnownSelected && (
+                          <Ionicons
+                            name="checkmark"
+                            size={16}
+                            color={colors.primary}
+                          />
+                        )}
+                      </TouchableOpacity>
+                    );
+                  })}
 
                   <TouchableOpacity
                     activeOpacity={0.7}

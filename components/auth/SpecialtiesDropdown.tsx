@@ -1,3 +1,9 @@
+import {
+  SERVICE_CATALOG,
+  ServiceGender,
+  ServiceTrack,
+  getAllCatalogServiceNames,
+} from "@/constants/serviceCatalog";
 import { useLanguage } from "@/context/LanguageContext";
 import useColors from "@/hooks/usecolor";
 import { Ionicons } from "@expo/vector-icons";
@@ -10,85 +16,7 @@ import {
   View,
 } from "react-native";
 
-export const DEFAULT_BARBER_SPECIALTIES = [
-  // Men's & Barber Specialties
-  "High / Skin Fade",
-  "Low / Mid Fade",
-  "Drop & Burst Fade",
-  "Taper Fade & Lineup",
-  "Beard Sculpting & Razor Edge",
-  "Beard + Haircut Combo",
-  "Classic Scissor Cut",
-  "Buzz Cut & Edge-Up",
-  "Caesar & Crew Cut",
-  "Pompadour / Comb Over",
-  "Afro Shape-Up & Sponge Curls",
-  "360 Waves Cut & Brush",
-  "Luxury Hot Towel Shave",
-  "Full Straight Razor Shave",
-  "Hair Design & Razor Etching",
-  "Enhancements (Fibers / Airbrush)",
-  // Women's Haircuts & Salon Styling
-  "Women's Pixie Cut & Styling",
-  "Women's Bob Cut & Blunt Trim",
-  "Women's Layered Cut & Blowout",
-  "Wash, Cut & Blow-Dry",
-  "Roller Set & Wrap",
-  "Bridal Updo & Chignon Styling",
-  "Sleek Frontal Ponytail",
-  // Braids, Twists & Locs (Men & Women)
-  "Box Braids",
-  "Knotless Braids (Small / Med / Large)",
-  "Boho / Goddess Knotless Braids",
-  "Cornrows & Stitch Braids (Men & Women)",
-  "Feed-in & Lemonade Braids",
-  "Fulani / Tribal Braids",
-  "Ghana Weaving / Didi",
-  "French Curls Braids",
-  "Senegalese & Passion Twists",
-  "Marley / Spring / Havana Twists",
-  "Micro / Million Braids",
-  "Faux Locs / Butterfly / Soft Locs",
-  "Crochet Braids & Latch Hook",
-  "Dreadlocks Starter & Retwist",
-  "Sisterlocks Install & Retightening",
-  "Barrel Twists / Two-Strand Twists",
-  // Weaves, Wigs & Extensions
-  "Lace Frontal Wig Installation",
-  "Lace Closure Wig Installation",
-  "Glueless Wig Install & Styling",
-  "Custom Wig Making & Revamp",
-  "Sew-In Weave (Leave-Out / Closure)",
-  "Quick Weave / Bond-In",
-  "Half-Up Half-Down Sew-In",
-  "Tape-In & Microlink Extensions",
-  // Silk Press, Relaxer & Natural Hair
-  "Classic Silk Press & Blowout",
-  "Relaxer Touch-Up & Virgin Relaxer",
-  "Wave Nouveau / Curly Perm",
-  "Wash & Go Curl Definition",
-  "Bantu Knots & Finger Coils",
-  "Flexi-Rod / Perm Rod Set",
-  // Color & Hair Treatments
-  "Full Hair Bleach / Platinum Blonde",
-  "Permanent & Semi-Permanent Color",
-  "Balayage, Ombré & Highlights",
-  "Keratin / Brazilian Smoothing",
-  "Protein & Hot Oil Deep Treatment",
-  "Scalp Detox & Dandruff Therapy",
-  // Beauty Salon: Nails, Makeup, Lashes, Brows & Skincare
-  "Manicure & Spa Pedicure",
-  "Acrylic & Gel / BIAB Nails",
-  "Soft Glam / Full Glam / Bridal Makeup",
-  "Classic / Hybrid / Volume Lash Extensions",
-  "Eyebrow Threading, Tint & Lamination",
-  "Microblading / Ombré Powder Brows",
-  "Deep Cleansing & Hydrating Facial",
-  "Full Body & Facial Waxing",
-  // Kids
-  "Kids' Boy Haircut & Lineup",
-  "Kids' Girl Braids, Beads & Styling",
-];
+export const DEFAULT_BARBER_SPECIALTIES = getAllCatalogServiceNames();
 
 export interface SpecialtyItemWithPrice {
   name: string;
@@ -113,6 +41,8 @@ export default function SpecialtiesDropdown({
   const { t, language } = useLanguage();
   const colors = useColors();
   const [isOpen, setIsOpen] = useState(false);
+  const [selectedGender, setSelectedGender] = useState<ServiceGender>("men");
+  const [selectedTrack, setSelectedTrack] = useState<ServiceTrack>("hair_style");
   const [searchQuery, setSearchQuery] = useState("");
   const [customInput, setCustomInput] = useState("");
   const [customList, setCustomList] = useState<string[]>([]);
@@ -135,10 +65,17 @@ export default function SpecialtiesDropdown({
     new Set([...DEFAULT_BARBER_SPECIALTIES, ...customList, ...selectedItems])
   );
 
-  // Filter options by search query
-  const filteredOptions = allOptions.filter((opt) =>
-    opt.toLowerCase().includes(searchQuery.trim().toLowerCase())
+  // Active section options (MEN/WOMEN -> Hair Style / Beauty Treatment)
+  const activeSectionOptions = SERVICE_CATALOG[selectedGender][selectedTrack].map(
+    (entry) => entry.name
   );
+
+  // When searching, search across ALL Men & Women + custom options so local styles are easy to find;
+  // otherwise show the currently selected Gender -> Track section (plus any custom items).
+  const trimmedSearch = searchQuery.trim().toLowerCase();
+  const filteredOptions = trimmedSearch
+    ? allOptions.filter((opt) => opt.toLowerCase().includes(trimmedSearch))
+    : Array.from(new Set([...activeSectionOptions, ...customList]));
 
   const toggleDropdown = () => {
     const nextState = !isOpen;
@@ -328,6 +265,101 @@ export default function SpecialtiesDropdown({
             },
           ]}
         >
+          {/* MEN / WOMEN Primary Tabs */}
+          <View style={styles.genderTabRow}>
+            {(
+              [
+                { key: "men", labelEn: "MEN", labelFr: "HOMMES", icon: "man-outline" },
+                { key: "women", labelEn: "WOMEN", labelFr: "FEMMES", icon: "woman-outline" },
+              ] as const
+            ).map((g) => {
+              const active = selectedGender === g.key;
+              return (
+                <TouchableOpacity
+                  key={g.key}
+                  activeOpacity={0.8}
+                  onPress={() => setSelectedGender(g.key)}
+                  style={[
+                    styles.genderTabBtn,
+                    {
+                      backgroundColor: active ? colors.brand : colors.background,
+                      borderColor: active ? colors.brand : colors.border,
+                    },
+                  ]}
+                >
+                  <Ionicons
+                    name={g.icon}
+                    size={15}
+                    color={active ? colors.onBrand : colors.secondaryText}
+                  />
+                  <Text
+                    style={[
+                      styles.genderTabText,
+                      { color: active ? colors.onBrand : colors.primaryText },
+                    ]}
+                  >
+                    {language === "fr" ? g.labelFr : g.labelEn}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+
+          {/* Hair Style / Beauty Treatment Sub-Tabs */}
+          <View style={styles.trackTabRow}>
+            {(
+              [
+                {
+                  key: "hair_style",
+                  labelEn: "Hair Style",
+                  labelFr: "Coiffure",
+                  icon: "cut-outline",
+                },
+                {
+                  key: "beauty_treatment",
+                  labelEn: "Beauty Treatment",
+                  labelFr: "Soin Beauté",
+                  icon: "sparkles-outline",
+                },
+              ] as const
+            ).map((tr) => {
+              const active = selectedTrack === tr.key;
+              return (
+                <TouchableOpacity
+                  key={tr.key}
+                  activeOpacity={0.8}
+                  onPress={() => setSelectedTrack(tr.key)}
+                  style={[
+                    styles.trackTabBtn,
+                    {
+                      backgroundColor: active
+                        ? colors.brand + "18"
+                        : colors.background,
+                      borderColor: active ? colors.brand : colors.border,
+                    },
+                  ]}
+                >
+                  <Ionicons
+                    name={tr.icon}
+                    size={13}
+                    color={active ? colors.brand : colors.secondaryText}
+                  />
+                  <Text
+                    style={[
+                      styles.trackTabText,
+                      {
+                        color: active ? colors.brand : colors.secondaryText,
+                        fontWeight: active ? "700" : "500",
+                      },
+                    ]}
+                  >
+                    {language === "fr" ? tr.labelFr : tr.labelEn}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+
           {/* Search Box */}
           <View
             style={[
@@ -345,7 +377,11 @@ export default function SpecialtiesDropdown({
             />
             <TextInput
               style={[styles.searchInput, { color: colors.primaryText }]}
-              placeholder={t("common.searchSpecialties") || "Search specialties..."}
+              placeholder={
+                language === "fr"
+                  ? "Rechercher une coiffure ou un soin (Hommes & Femmes)..."
+                  : t("common.searchSpecialties") || "Search any hairstyle or beauty service..."
+              }
               placeholderTextColor={colors.inputPlaceholder}
               value={searchQuery}
               onChangeText={setSearchQuery}
@@ -720,5 +756,43 @@ const styles = StyleSheet.create({
   doneButtonText: {
     fontSize: 13,
     fontWeight: "700",
+  },
+  genderTabRow: {
+    flexDirection: "row",
+    gap: 8,
+    marginBottom: 8,
+  },
+  genderTabBtn: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    height: 38,
+    borderRadius: 11,
+    borderWidth: 1,
+    gap: 6,
+  },
+  genderTabText: {
+    fontSize: 12.5,
+    fontWeight: "800",
+    letterSpacing: 0.6,
+  },
+  trackTabRow: {
+    flexDirection: "row",
+    gap: 8,
+    marginBottom: 10,
+  },
+  trackTabBtn: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    height: 34,
+    borderRadius: 10,
+    borderWidth: 1,
+    gap: 5,
+  },
+  trackTabText: {
+    fontSize: 12,
   },
 });
