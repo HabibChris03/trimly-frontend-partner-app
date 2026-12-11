@@ -99,8 +99,22 @@ export async function uploadMediaFile(
       reject(new Error("Network error during upload. Please try again."));
     };
 
-    // Build FormData — XHR handles the { uri, name, type } object natively in React Native
+    // Build FormData — on Web convert blob/data URIs to a real Blob so FastAPI UploadFile accepts it
     const formData = new FormData();
+    if (
+      typeof window !== "undefined" &&
+      (uri.startsWith("blob:") || uri.startsWith("data:") || uri.startsWith("http"))
+    ) {
+      fetch(uri)
+        .then((r) => r.blob())
+        .then((blob) => {
+          formData.append("file", blob, filename);
+          formData.append("purpose", purpose);
+          xhr.send(formData);
+        })
+        .catch(() => reject(new Error("Could not read selected image file for upload.")));
+      return;
+    }
     formData.append("file", {
       uri,
       name: filename,

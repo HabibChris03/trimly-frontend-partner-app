@@ -12,6 +12,7 @@ import {
   SafeAreaView,
   StyleSheet,
   Text,
+  TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -135,7 +136,41 @@ export default function BarberLocationPickerModal({
   });
 
   const [locationName, setLocationName] = useState(initialCity);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [isSearchingAddress, setIsSearchingAddress] = useState(false);
+  const [searchError, setSearchError] = useState("");
   const [isFetchingGPS, setIsFetchingGPS] = useState(false);
+
+  const handleSearchAddress = async () => {
+    const q = searchQuery.trim();
+    if (!q) return;
+    setIsSearchingAddress(true);
+    setSearchError("");
+    try {
+      const res = await fetch(
+        `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=cm&q=${encodeURIComponent(q)}`,
+        { headers: { Accept: "application/json" } }
+      );
+      const data = await res.json();
+      if (Array.isArray(data) && data.length > 0) {
+        const lat = parseFloat(data[0].lat);
+        const lng = parseFloat(data[0].lon);
+        const label = data[0].display_name?.split(",").slice(0, 2).join(", ") || q;
+        setCoordinate({ latitude: lat, longitude: lng });
+        setLocationName(label);
+        webIframeRef.current?.contentWindow?.postMessage(
+          { type: "SET_COORDS", lat, lng },
+          "*"
+        );
+      } else {
+        setSearchError("No matching place found. Try a city or neighborhood (e.g. Douala Akwa, Yaoundé Bastos).");
+      }
+    } catch {
+      setSearchError("Address search unavailable right now. Drag the pin on the map instead.");
+    } finally {
+      setIsSearchingAddress(false);
+    }
+  };
 
   useEffect(() => {
     const handleMsg = (event: MessageEvent) => {
@@ -174,7 +209,7 @@ export default function BarberLocationPickerModal({
       }
 
       const position = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.High,
+        accuracy: Location.Accuracy.Balanced,
       });
       const { latitude, longitude } = position.coords;
 
@@ -269,6 +304,39 @@ export default function BarberLocationPickerModal({
           </TouchableOpacity>
         </View>
 
+        {/* Address / Neighborhood Search Bar */}
+        <View style={{ paddingHorizontal: 14, paddingVertical: 8, backgroundColor: colors.surface, borderBottomWidth: 1, borderBottomColor: colors.border }}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+            <View style={{ flex: 1, flexDirection: "row", alignItems: "center", backgroundColor: colors.background, borderColor: colors.border, borderWidth: 1, borderRadius: 12, paddingHorizontal: 10, height: 42 }}>
+              <Ionicons name="search-outline" size={17} color={colors.secondarytext} />
+              <TextInput
+                style={{ flex: 1, marginLeft: 8, color: colors.primarytext, fontSize: 13.5 }}
+                placeholder="Search address or neighborhood (e.g. Akwa, Bastos)..."
+                placeholderTextColor={colors.secondarytext}
+                value={searchQuery}
+                onChangeText={setSearchQuery}
+                onSubmitEditing={handleSearchAddress}
+                returnKeyType="search"
+              />
+            </View>
+            <TouchableOpacity
+              activeOpacity={0.8}
+              onPress={handleSearchAddress}
+              disabled={isSearchingAddress}
+              style={{ height: 42, paddingHorizontal: 14, borderRadius: 12, backgroundColor: colors.primary, justifyContent: "center", alignItems: "center" }}
+            >
+              {isSearchingAddress ? (
+                <ActivityIndicator size="small" color={colors.onBrand} />
+              ) : (
+                <Text style={{ color: colors.onBrand, fontWeight: "700", fontSize: 13 }}>Find</Text>
+              )}
+            </TouchableOpacity>
+          </View>
+          {searchError ? (
+            <Text style={{ color: "#EF4444", fontSize: 11.5, marginTop: 4 }}>{searchError}</Text>
+          ) : null}
+        </View>
+
         {/* Map View */}
         <View style={styles.mapContainer}>
           {React.createElement("iframe", {
@@ -313,7 +381,7 @@ export default function BarberLocationPickerModal({
             <Text
               style={[styles.gpsFloatingBtnText, { color: colors.primarytext }]}
             >
-              {isFetchingGPS ? "Locating..." : "Use My Current GPS"}
+              {isFetchingGPS ? "Locating..." : "Use my current location"}
             </Text>
           </TouchableOpacity>
         </View>

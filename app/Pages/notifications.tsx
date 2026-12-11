@@ -510,7 +510,7 @@ export default function NotificationsScreen() {
               activeOpacity={0.8}
               onPress={() => {
                 markAsRead(item.id);
-                router.push("/reviews" as any);
+                router.push("/Pages/reviews" as any);
               }}
               style={[styles.fbInlineReviewBtn, { backgroundColor: "rgba(245, 158, 11, 0.15)", borderColor: "rgba(245, 158, 11, 0.3)" }]}
             >

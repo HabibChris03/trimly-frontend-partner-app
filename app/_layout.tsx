@@ -27,7 +27,6 @@ import { ToastProvider } from "@/context/ToastContext";
 import { NotificationProvider } from "@/context/NotificationContext";
 import { ThemeProvider as AppThemeProvider, useTheme } from "@/context/ThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
-import { LocationProvider } from "@/context/LocationContext";
 import { usePushNotifications } from "@/hooks/usePushNotifications";
 import { useOTAUpdates } from "@/hooks/useOTAUpdates";
 import { BarberSuspensionModal } from "@/components/barber/BarberSuspensionModal";
@@ -172,17 +171,15 @@ export default function RootLayout() {
       <GestureHandlerRootView style={{ flex: 1 }}>
         <AppThemeProvider>
           <LanguageProvider>
-            <LocationProvider>
-              <AuthProvider>
-                <ToastProvider>
-                  <NotificationProvider>
-                    <TabBarVisibilityProvider>
-                      <RootNavigator />
-                    </TabBarVisibilityProvider>
-                  </NotificationProvider>
-                </ToastProvider>
-              </AuthProvider>
-            </LocationProvider>
+            <AuthProvider>
+              <ToastProvider>
+                <NotificationProvider>
+                  <TabBarVisibilityProvider>
+                    <RootNavigator />
+                  </TabBarVisibilityProvider>
+                </NotificationProvider>
+              </ToastProvider>
+            </AuthProvider>
           </LanguageProvider>
         </AppThemeProvider>
       </GestureHandlerRootView>

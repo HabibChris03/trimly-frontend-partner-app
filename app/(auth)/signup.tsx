@@ -94,55 +94,7 @@ export default function SignupScreen() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  // Auto-detect current location if permission is already granted
-  useEffect(() => {
-    let isMounted = true;
-    async function detectInitialLocation() {
-      try {
-        const { status } = await Location.getForegroundPermissionsAsync();
-        if (status === "granted") {
-          setIsDetectingLocation(true);
-          const pos = await Location.getCurrentPositionAsync({
-            accuracy: Location.Accuracy.Balanced,
-          });
-          if (!isMounted) return;
-          const lat = pos.coords.latitude;
-          const lng = pos.coords.longitude;
-          setCoords({ latitude: lat, longitude: lng });
-
-          try {
-            const [geo] = await Location.reverseGeocodeAsync({
-              latitude: lat,
-              longitude: lng,
-            });
-            if (geo && isMounted) {
-              const parts = [
-                geo.street,
-                geo.district,
-                geo.city || geo.subregion,
-                geo.region,
-              ].filter(Boolean);
-              setLocation(
-                parts.join(", ") || `${lat.toFixed(4)}, ${lng.toFixed(4)}`
-              );
-            }
-          } catch {
-            if (isMounted) {
-              setLocation(`${lat.toFixed(4)}, ${lng.toFixed(4)}`);
-            }
-          }
-        }
-      } catch {
-        // Fallback default retained
-      } finally {
-        if (isMounted) setIsDetectingLocation(false);
-      }
-    }
-    detectInitialLocation();
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  // Shop location is selected explicitly by the partner via map picker or optional one-time button (no automatic GPS request on mount).
 
   // Google OAuth
 

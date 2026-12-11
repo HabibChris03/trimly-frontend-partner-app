@@ -7,6 +7,11 @@ import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
+import {
+  SERVICE_CATALOG,
+  ServiceGender,
+  ServiceTrack,
+} from "@/constants/serviceCatalog";
 import { barberService, BarberServiceItem } from "@/services/barberService";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
@@ -288,6 +293,9 @@ export default function ManageServicesScreen() {
 
   // Known services dropdown state
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [catalogGender, setCatalogGender] = useState<ServiceGender>("men");
+  const [catalogTrack, setCatalogTrack] = useState<ServiceTrack>("hair_style");
+  const [catalogSearch, setCatalogSearch] = useState("");
   const [showUrlInput, setShowUrlInput] = useState(false);
 
   // Delete modal state
@@ -1318,22 +1326,135 @@ export default function ManageServicesScreen() {
                 <View
                   style={[
                     styles.dropdownMenu,
-                    { backgroundColor: colors.background, borderColor: colors.border },
+                    { backgroundColor: colors.background, borderColor: colors.border, padding: 10 },
                   ]}
                 >
+                  {/* MEN / WOMEN Toggle */}
+                  <View style={{ flexDirection: "row", gap: 6, marginBottom: 6 }}>
+                    {(
+                      [
+                        { key: "men", label: language === "fr" ? "HOMMES" : "MEN" },
+                        { key: "women", label: language === "fr" ? "FEMMES" : "WOMEN" },
+                      ] as const
+                    ).map((g) => {
+                      const active = catalogGender === g.key;
+                      return (
+                        <TouchableOpacity
+                          key={g.key}
+                          activeOpacity={0.8}
+                          onPress={() => setCatalogGender(g.key)}
+                          style={{
+                            flex: 1,
+                            height: 32,
+                            borderRadius: 8,
+                            borderWidth: 1,
+                            alignItems: "center",
+                            justifyContent: "center",
+                            backgroundColor: active ? colors.primary : colors.surface,
+                            borderColor: active ? colors.primary : colors.border,
+                          }}
+                        >
+                          <Text
+                            style={{
+                              fontSize: 12,
+                              fontWeight: "800",
+                              color: active ? colors.onBrand : colors.primarytext,
+                            }}
+                          >
+                            {g.label}
+                          </Text>
+                        </TouchableOpacity>
+                      );
+                    })}
+                  </View>
+
+                  {/* Hair Style / Beauty Treatment Sub-Tabs */}
+                  <View style={{ flexDirection: "row", gap: 6, marginBottom: 8 }}>
+                    {(
+                      [
+                        { key: "hair_style", label: language === "fr" ? "Coiffure" : "Hair Style" },
+                        { key: "beauty_treatment", label: language === "fr" ? "Soin Beauté" : "Beauty Treatment" },
+                      ] as const
+                    ).map((tr) => {
+                      const active = catalogTrack === tr.key;
+                      return (
+                        <TouchableOpacity
+                          key={tr.key}
+                          activeOpacity={0.8}
+                          onPress={() => setCatalogTrack(tr.key)}
+                          style={{
+                            flex: 1,
+                            height: 30,
+                            borderRadius: 8,
+                            borderWidth: 1,
+                            alignItems: "center",
+                            justifyContent: "center",
+                            backgroundColor: active ? "rgba(199, 243, 107, 0.14)" : colors.surface,
+                            borderColor: active ? colors.primary : colors.border,
+                          }}
+                        >
+                          <Text
+                            style={{
+                              fontSize: 11.5,
+                              fontWeight: active ? "700" : "500",
+                              color: active ? colors.primary : colors.secondarytext,
+                            }}
+                          >
+                            {tr.label}
+                          </Text>
+                        </TouchableOpacity>
+                      );
+                    })}
+                  </View>
+
+                  {/* Instant Search across Men & Women */}
+                  <TextInput
+                    style={{
+                      height: 36,
+                      borderRadius: 8,
+                      borderWidth: 1,
+                      borderColor: colors.border,
+                      backgroundColor: colors.surface,
+                      color: colors.primarytext,
+                      paddingHorizontal: 10,
+                      fontSize: 13,
+                      marginBottom: 6,
+                    }}
+                    placeholder={language === "fr" ? "Rechercher une coiffure ou un soin..." : "Search any hairstyle or beauty service..."}
+                    placeholderTextColor={colors.secondarytext}
+                    value={catalogSearch}
+                    onChangeText={setCatalogSearch}
+                  />
+
                   <ScrollView
                     style={{ maxHeight: 200 }}
                     nestedScrollEnabled={true}
                     keyboardShouldPersistTaps="handled"
                   >
-                    {(KNOWN_SERVICES_BY_CATEGORY[serviceCategory] || []).map((known) => {
-                      const isKnownSelected = serviceName === known;
+                    {(catalogSearch.trim()
+                      ? [
+                          ...SERVICE_CATALOG.men.hair_style,
+                          ...SERVICE_CATALOG.men.beauty_treatment,
+                          ...SERVICE_CATALOG.women.hair_style,
+                          ...SERVICE_CATALOG.women.beauty_treatment,
+                        ].filter(
+                          (entry, index, arr) =>
+                            entry.name.toLowerCase().includes(catalogSearch.trim().toLowerCase()) &&
+                            arr.findIndex((x) => x.name === entry.name) === index
+                        )
+                      : SERVICE_CATALOG[catalogGender][catalogTrack]
+                    ).map((entry) => {
+                      const isKnownSelected = serviceName === entry.name;
                       return (
                         <TouchableOpacity
-                          key={known}
+                          key={entry.name}
                           activeOpacity={0.7}
                           onPress={() => {
-                            setServiceName(known);
+                            setServiceName(entry.name);
+                            setServiceCategory(entry.backendCategory);
+                            if (!isExtra && entry.defaultDuration) {
+                              setServiceDuration(entry.defaultDuration);
+                            }
                             setDropdownOpen(false);
                           }}
                           style={[
@@ -1352,7 +1473,7 @@ export default function ManageServicesScreen() {
                               },
                             ]}
                           >
-                            {known}
+                            {entry.name}
                           </Text>
                           {isKnownSelected && (
                             <Ionicons name="checkmark" size={16} color={colors.primary} />

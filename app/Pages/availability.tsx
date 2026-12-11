@@ -141,6 +141,7 @@ export default function BarberAvailabilityScreen() {
 
   // Time editing modal state
   const [editingTimeSlot, setEditingTimeSlot] = useState<EditingTimeState | null>(null);
+  const [applyToAllDays, setApplyToAllDays] = useState(false);
 
   // Blocked dates state (synced with backend database)
   const [blockedDates, setBlockedDates] = useState<BlockedDate[]>([]);
@@ -262,9 +263,24 @@ export default function BarberAvailabilityScreen() {
 
   const setSlotTime = (dayIndex: number, field: "open" | "close", time: string) => {
     if (isStaff) return;
-    const updated = [...schedule];
-    updated[dayIndex][field] = time;
-    setSchedule(updated);
+    if (applyToAllDays) {
+      setSchedule((prev: DaySlot[]) =>
+        prev.map((slot: DaySlot) => ({
+          ...slot,
+          [field]: time,
+        }))
+      );
+      showToast(
+        language === "fr"
+          ? `${field === "open" ? "Heure d'ouverture" : "Heure de fermeture"} fixée à ${formatTime12h(time)} pour tous les jours.`
+          : `${field === "open" ? "Opening" : "Closing"} time set to ${formatTime12h(time)} for all days.`,
+        "success"
+      );
+    } else {
+      const updated = [...schedule];
+      updated[dayIndex][field] = time;
+      setSchedule(updated);
+    }
     setEditingTimeSlot(null);
   };
 
@@ -1105,6 +1121,26 @@ export default function BarberAvailabilityScreen() {
               )}
             </View>
 
+            {/* Apply to All Days Helper Switch */}
+            <View style={[styles.applyAllDaysRow, { borderBottomColor: colors.border }]}>
+              <View style={{ flex: 1, paddingRight: 10 }}>
+                <Text style={[styles.applyAllDaysTitle, { color: colors.primarytext }]}>
+                  {language === "fr" ? "Appliquer à tous les jours" : "Apply to all days"}
+                </Text>
+                <Text style={[styles.applyAllDaysSub, { color: colors.secondarytext }]}>
+                  {language === "fr"
+                    ? "Synchroniser cet horaire sur tous les jours d'activité"
+                    : "Sync this time across all working days"}
+                </Text>
+              </View>
+              <Switch
+                value={applyToAllDays}
+                onValueChange={setApplyToAllDays}
+                trackColor={{ false: colors.elevated, true: colors.brand }}
+                thumbColor={colors.onBrand}
+              />
+            </View>
+
             <ScrollView style={{ maxHeight: 280 }} showsVerticalScrollIndicator={false}>
               <View style={styles.timeOptionsGrid}>
                 {TIME_OPTIONS.map((timeStr) => {
@@ -1649,5 +1685,23 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontFamily: FontFamily.bold,
     fontWeight: "700",
+  },
+  applyAllDaysRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingVertical: 12,
+    marginBottom: 8,
+    borderBottomWidth: 1,
+  },
+  applyAllDaysTitle: {
+    fontSize: 13,
+    fontFamily: FontFamily.bold,
+    fontWeight: "700",
+  },
+  applyAllDaysSub: {
+    fontSize: 11,
+    fontFamily: FontFamily.regular,
+    marginTop: 2,
   },
 });
